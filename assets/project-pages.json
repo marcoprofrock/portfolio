@@ -58,7 +58,7 @@
       ],
       [
         "awards",
-        "selected for the tdc annual 2026\nadc young ones 2026 · 1× merit\nadc talent award 2026 · 1× bronze"
+        "selected for the tdc annual 2026\nadc young ones 2026 · 1× merit\nadc talent award 2026 · 1× bronze\ncomm awards 2026 · 1× finalist"
       ],
       [
         "exhibition",
@@ -425,6 +425,34 @@
         "orange c0 m75 y100 k0\nsand c0 m6 y11 k6\nanthracite k85"
       ]
     ]
+  },
+  "shake-the-system": {
+    "title": "shake the system",
+    "sections": [
+      {
+        "label": "insight",
+        "text": "more and more people eat plant-based, and oat drink has long become the new normal. yet the german state still treats it as a luxury product: it taxes oat drink at 19 %, but cow's milk at only 7 %. 17,189 people have signed a petition to change this. nothing has happened."
+      },
+      {
+        "label": "idea",
+        "text": "oatly doesn't sell a luxury drink, but the first oat drink that gets around the tax - by simply removing the water."
+      },
+      {
+        "label": "execution",
+        "text": "we're launching shake the system. a kit made up of oat drink powder and a prominently designed, reusable shaker bottle. the bottle itself is the central medium of communication: it carries the name and explains the tax injustice. the customer becomes the accomplice. they don't just get around the tax, they become part of a movement and shake the system with every drink."
+      }
+    ],
+    "images": [
+      "assets/projects/shake-the-system/image-1.webp",
+      "assets/projects/shake-the-system/image-2.webp",
+      "assets/projects/shake-the-system/image-3.webp",
+      "assets/projects/shake-the-system/image-4.webp",
+      "assets/projects/shake-the-system/image-5.webp",
+      "assets/projects/shake-the-system/image-6.webp",
+      "assets/projects/shake-the-system/image-7.webp"
+    ],
+    "videos": [],
+    "source": "MarcoProefrock_GDAN_26_prtfolio.pdf, page 9"
   },
   "hope-in-action": {
     "title": "hope in action",
@@ -1979,6 +2007,47 @@
       [
         "production",
         "miss murphy"
+      ]
+    ]
+  },
+  "neue-mobilitaet": {
+    "title": "neue mobilität",
+    "logo_height": 110,
+    "logo_width": 124.54,
+    "sections": [
+      {
+        "label": "problem",
+        "text": "neue mobilität is an initiative of the ministry of transport baden-württemberg. it needed a logo of its own that still reads as part of the state."
+      },
+      {
+        "label": "idea",
+        "text": "no new visual language – the landesdesign baden-württemberg already has one."
+      },
+      {
+        "label": "solution",
+        "text": "the logo is built from the icons of the landesdesign and set in its typefaces, bawue serif and bawue sans, following the landesdesign guidelines."
+      }
+    ],
+    "images": [
+      "assets/projects/neue-mobilitaet/01_logo.webp",
+      "assets/projects/neue-mobilitaet/02_showreel.mp4",
+      "assets/projects/neue-mobilitaet/03_absender.webp",
+      "assets/projects/neue-mobilitaet/04_outlines.webp"
+    ],
+    "videos": [],
+    "source": "logo file NeueMobilitaet_Logo.ai (2025); presentation after design.landbw.de, logosystematik.",
+    "credits": [
+      [
+        "agency",
+        "scholz & friends"
+      ],
+      [
+        "design",
+        "marco pröfrock"
+      ],
+      [
+        "based on",
+        "landesdesign baden-württemberg by strichpunkt"
       ]
     ]
   }

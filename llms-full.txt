@@ -147,6 +147,23 @@ the „i voted" sticker is the most ordinary symbol of election day: familiar, e
 
 - team: tabea reifenschweiler
 
+## shake the system
+
+https://marco.ad/archive/shake-the-system/  
+oatly · product innovation · 2026
+
+### insight
+
+more and more people eat plant-based, and oat drink has long become the new normal. yet the german state still treats it as a luxury product: it taxes oat drink at 19 %, but cow's milk at only 7 %. 17,189 people have signed a petition to change this. nothing has happened.
+
+### idea
+
+oatly doesn't sell a luxury drink, but the first oat drink that gets around the tax - by simply removing the water.
+
+### execution
+
+we're launching shake the system. a kit made up of oat drink powder and a prominently designed, reusable shaker bottle. the bottle itself is the central medium of communication: it carries the name and explains the tax injustice. the customer becomes the accomplice. they don't just get around the tax, they become part of a movement and shake the system with every drink.
+
 ## 500l/s
 
 https://marco.ad/archive/500ls/  
@@ -168,7 +185,7 @@ a generative design system translates the chemical data of each spring into indi
 
 - role: art direction
 - supervision: prof. ursula drees, lucie ilg
-- awards: selected for the tdc annual 2026; adc young ones 2026 · 1× merit; adc talent award 2026 · 1× bronze
+- awards: selected for the tdc annual 2026; adc young ones 2026 · 1× merit; adc talent award 2026 · 1× bronze; comm awards 2026 · 1× finalist
 - exhibition: »make it make sense« 2026; die neue sammlung, pinakothek der moderne munich
 
 ## sentry
@@ -296,11 +313,35 @@ a room-sized immersive board game splits visitors into two sides. the car team d
 - typeface: neue serie57
 - awards: adc talent award 2026 · 1× merit
 
+## neue mobilität
+
+https://marco.ad/archive/neue-mobilitaet/  
+verkehrsministerium baden-württemberg · logo design · 2025
+
+### problem
+
+neue mobilität is an initiative of the ministry of transport baden-württemberg. it needed a logo of its own that still reads as part of the state.
+
+### idea
+
+no new visual language – the landesdesign baden-württemberg already has one.
+
+### solution
+
+the logo is built from the icons of the landesdesign and set in its typefaces, bawue serif and bawue sans, following the landesdesign guidelines.
+
+### credits
+
+- agency: scholz & friends
+- design: marco pröfrock
+- based on: landesdesign baden-württemberg by strichpunkt
+
 ## Vita
 
 https://marco.ad/vita/
 
 - 2027 · german design award newcomer · nominee
+- 2026 · comm awards, germany · finalist
 - 2026 · flyeralarm design award · 2nd place
 - 2026 · young ones | get out the vote · honorable mention
 - 2026 · young ones | get out the vote · honorable mention

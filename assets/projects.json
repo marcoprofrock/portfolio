@@ -82,6 +82,16 @@
     "status": "competition"
   },
   {
+    "title": "shake the system",
+    "client": "oatly",
+    "area": "product innovation",
+    "year": "2026",
+    "url": "#shake-the-system",
+    "preview": "assets/previews/shake-the-system.webp",
+    "awards": [],
+    "status": "spec work"
+  },
+  {
     "title": "500l/s",
     "client": "academic work",
     "area": "design system",
@@ -92,6 +102,7 @@
       "tdc",
       "adc-ny",
       "adc-germany",
+      "comm",
       "gdg"
     ],
     "status": "spec work"
@@ -156,5 +167,16 @@
       "adc-germany"
     ],
     "status": "spec work"
+  },
+  {
+    "title": "neue mobilität",
+    "client": "verkehrsministerium baden-württemberg",
+    "area": "logo design",
+    "year": "2025",
+    "url": "#neue-mobilitaet",
+    "preview": "assets/previews/neue-mobilitaet.webp",
+    "preview_video": "assets/projects/neue-mobilitaet/02_showreel.mp4",
+    "awards": [],
+    "status": "published"
   }
 ]
