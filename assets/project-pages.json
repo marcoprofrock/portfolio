@@ -2033,19 +2033,31 @@
       "assets/projects/neue-mobilitaet/02_showreel.mp4",
       "assets/projects/neue-mobilitaet/03_absender.webp",
       "assets/projects/neue-mobilitaet/04_outlines.webp",
-      "assets/projects/neue-mobilitaet/05_instagram-phone.svg"
+      "assets/projects/neue-mobilitaet/05_instagram-phone.svg",
+      "assets/projects/neue-mobilitaet/06_anwendung.mp4"
     ],
     "videos": [],
     "image_layout": [
       null,
       null,
       null,
-      null,
+      [
+        494.12,
+        1292.69,
+        831.2,
+        467.55
+      ],
       [
         1312.69,
         1230.0,
         580.93,
         871.97
+      ],
+      [
+        327.88,
+        1792.95,
+        831.2,
+        467.55
       ]
     ],
     "source": "logo file NeueMobilitaet_Logo.ai (2025); presentation after design.landbw.de, logosystematik.",
