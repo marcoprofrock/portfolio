@@ -28,7 +28,7 @@
  const size=()=>{const view=Math.min(1080,document.documentElement.clientHeight/(window.innerWidth/1920)),H=(view-58.08-TOP-2*CAP)/2;return [H,H*16/9]};
  const H0=(1080-58.08-TOP-2*CAP)/2,FIELD=1893.62-(L+2*H0*16/9+GAP);
  // “[published]” centred on the name line under the cases that ran (Marco, 24.11.2026), like the archive's status column.
- const published=new Set(["#s-neo","#i-love-stuttgart"]);
+ const published=new Set(["#s-neo","#i-love-stuttgart","#radkultur"]);   // radkultur since 04.12.2026
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frame=(title,url,file,still,height,video)=>{
   const a=document.createElement('a');a.href=url;a.className='selected-work';
