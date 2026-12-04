@@ -6,6 +6,9 @@
 .selected-frame img,.selected-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .selected-frame video{visibility:hidden}
 .selected-frame video.ready{visibility:visible}
+/* a case without a reel: its pictures in turn while hovered (shake the system, 04.12.2026) */
+.selected-frame .selected-slide{visibility:hidden}
+.selected-frame .selected-slide.on{visibility:visible}
 .selected-name{position:relative;display:block;margin-top:15px;font-size:19px;line-height:19px}
 /* “published” centred under the frame on the name line (Marco, 24.11.2026). */
 .selected-status{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap}

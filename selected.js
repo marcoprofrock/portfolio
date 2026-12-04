@@ -10,14 +10,17 @@
   // Its reel is the three spots joined into one film (02_spots), the only 16:9 film of the case.
   ['s-neo','#s-neo','assets/projects/s-neo/00_showreel'],
   ['i love stuttgart','#i-love-stuttgart','assets/projects/i-love-stuttgart/02_spots'],
-  ['500l/s','#500ls','assets/projects/500ls/00_showreel'],
-  // shake the system (oatly) in place of hope in action since 04.12.2026 (Marco): no reel, only its still (image-3,
-  // shaker and refill, Marco's pick), so nothing plays on hover.
-  ['shake the system','#shake-the-system','','assets/projects/shake-the-system/image-3.webp'],
-  ['vote2cop','#vote2cop','assets/projects/vote2cop/02_showreel','assets/projects/vote2cop/02_showreel-type.webp'],
-  // radkultur in place of sentry since 04.12.2026 (Marco). Still = the keyvisual on Hellgrau, frame 582 of the reel
-  // (Marco's pick); the reel plays on hover.
-  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/02_showreel-kv.webp'],
+  // still = the u-bahn poster (Marco, 04.12.2026), the reel on hover
+  ['500l/s','#500ls','assets/projects/500ls/00_showreel','assets/projects/500ls/05_6953b6c6.webp'],
+  // shake the system (oatly) in place of hope in action since 04.12.2026 (Marco). No reel: the still is the sticker
+  // close-up; on hover every picture of the case shows for 0.7 s, then the next (Marco).
+  ['shake the system','#shake-the-system','','assets/projects/shake-the-system/image-4.webp',
+   [1,2,3,4,5,6,7].map(n=>"assets/projects/shake-the-system/image-"+n+".webp")],
+  // still = the shoe without its line, frame 243 of the reel, just before "NO SHOE." (Marco, 04.12.2026)
+  ['vote2cop','#vote2cop','assets/projects/vote2cop/02_showreel','assets/projects/vote2cop/02_showreel-shoe.webp'],
+  // radkultur in place of sentry since 04.12.2026 (Marco). Still = the jersey with the keyvisual (brandbook photo, Marco's
+  // crop widened to 16:9); the reel plays on hover.
+  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/work_trikot.webp'],
  ];
  // Desktop: three columns, two rows — s-neo, 500l/s, shake the system on top; i love stuttgart, vote2cop, radkultur below.
  const cell=[[0,0],[0,1],[1,0],[2,0],[1,1],[2,1]];
@@ -30,18 +33,28 @@
  // “[published]” centred on the name line under the cases that ran (Marco, 24.11.2026), like the archive's status column.
  const published=new Set(["#s-neo","#i-love-stuttgart","#radkultur"]);   // radkultur since 04.12.2026
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
- const frame=(title,url,file,still,height,video)=>{
+ const frame=(title,url,file,still,height,video,slides)=>{
   const a=document.createElement('a');a.href=url;a.className='selected-work';
-  a.innerHTML=`<span class="selected-frame" style="height:${height}px"><img src="${still}" alt="">${file?`<video src="${file}.mp4" muted loop playsinline ${video} aria-hidden="true"></video>`:''}</span><span class="selected-name"><span>${title}</span>${published.has(url)?'<span class="selected-status">[published]</span>':''}</span>`;
+  a.innerHTML=`<span class="selected-frame" style="height:${height}px"><img src="${still}" alt="">${file?`<video src="${file}.mp4" muted loop playsinline ${video} aria-hidden="true"></video>`:''}${slides?'<img class="selected-slide" alt="" aria-hidden="true">':''}</span><span class="selected-name"><span>${title}</span>${published.has(url)?'<span class="selected-status">[published]</span>':''}</span>`;
   const v=a.querySelector('video');if(v){v.muted=true;v.addEventListener('playing',()=>v.classList.add('ready'))}
   return [a,v];
  };
  const more=()=>{const box=document.createElement('div');box.className='selected-more';box.innerHTML='<span>more work</span><a href="#archive">archive</a>';return box};
  window.selectedWorks=main=>{
   const box=document.createElement('div');box.className='selected-works';box.style.top=TOP+'px';
-  const items=works.map(([title,url,file,still=file+'.webp'])=>{
-   const [a,v]=frame(title,url,file,still,H0,'preload="metadata"');
+  const items=works.map(([title,url,file,still=file+'.webp',slides])=>{
+   const [a,v]=frame(title,url,file,still,H0,'preload="metadata"',slides);
    box.append(a);
+   // a case without a reel: its pictures one after another, 0.7 s each, from the first on every visit (Marco, 04.12.2026)
+   if(slides){
+    const img=a.querySelector('.selected-slide');let timer=0,i=0;
+    slides.forEach(src=>{const pre=new Image();pre.src=src});
+    const show=()=>{img.src=slides[i%slides.length];img.classList.add('on');i++};
+    const play=()=>{if(reduced())return;clearInterval(timer);i=0;show();timer=setInterval(show,700)};
+    const stop=()=>{clearInterval(timer);img.classList.remove('on')};
+    a.addEventListener('pointerenter',play);a.addEventListener('pointerleave',stop);a.addEventListener('focus',play);a.addEventListener('blur',stop);
+    return a;
+   }
    if(!v)return a;
    // From its start on every visit, back to the still when the pointer leaves.
    const play=()=>{if(reduced())return;v.currentTime=0;v.play().catch(()=>{})};
