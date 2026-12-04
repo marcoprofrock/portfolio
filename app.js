@@ -142,7 +142,7 @@ const formerAnchors={'#p-500ls':'#500ls','#p-wind':'#windkulturerbe','#p-uturn':
  '#talks-publications':'#vita','#imprint':'#imprint','#top':'#home',
  // sea shepherd and fakf became one project, ngo poster (Marco, 15.11.2026).
  '#mission-octopus':'#ngo-poster','#kids-foundation':'#ngo-poster'};
-const routeFromHash=(hash=routeHash())=>['home','work','strichpunkt','archive','diary','vita','contact','imprint','mediterainy-opera','500ls','sentry','shake-the-system','hope-in-action','windkulturerbe','u-turn','azulejo-six','vote2cop','thank-you','s-neo','plants-with-benefits','ngo-poster','i-love-stuttgart','neue-mobilitaet'].includes(hash.slice(1))||projects?.some(project=>project.url===hash)?hash.slice(1):'home';
+const routeFromHash=(hash=routeHash())=>['home','work','strichpunkt','archive','diary','vita','contact','imprint','mediterainy-opera','500ls','sentry','shake-the-system','hope-in-action','windkulturerbe','u-turn','azulejo-six','vote2cop','thank-you','s-neo','plants-with-benefits','ngo-poster','i-love-stuttgart','neue-mobilitaet','radkultur'].includes(hash.slice(1))||projects?.some(project=>project.url===hash)?hash.slice(1):'home';
 // Every route has an address of its own (Marco, 23.10.: so search engines and AI crawlers find each page):
 // /, /work/, /archive/, /diary/, /vita/, /contact/, /imprint/ and /archive/<project>/. scripts/prerender.py writes a
 // page with the text at each of them. Links inside the site still say #route; the click below turns them into the
@@ -1509,12 +1509,12 @@ document.addEventListener('keydown',e=>{
  }
 });
 Promise.all([
- ...['screens','projects','awards','diary','vita'].map(name=>fetch(`assets/${name}.json?v=nm-anwendung-20261203`).then(r=>{if(!r.ok)throw Error(`${name} could not be loaded`);return r.json()})),
+ ...['screens','projects','awards','diary','vita'].map(name=>fetch(`assets/${name}.json?v=radkultur-20261204`).then(r=>{if(!r.ok)throw Error(`${name} could not be loaded`);return r.json()})),
  document.fonts.load('400 20px Serie57Archive').catch(()=>{}),
  fetch('assets/rotis-metrics.json?v=launch19-20261003').then(r=>{if(!r.ok)throw Error('rotis-metrics could not be loaded');return r.json()}).then(metrics=>{rotis=metrics}),
  // The sizes of the project pictures (scripts/prepare_image_sizes.py) shape the mobile project pages; without
  // them those pages still work, each picture then counts with its whole frame.
- fetch('assets/image-sizes.json?v=hope-work-20261027').then(r=>r.ok?r.json():{}).catch(()=>({})).then(sizes=>{imageSizes=sizes}),
+ fetch('assets/image-sizes.json?v=radkultur-20261204').then(r=>r.ok?r.json():{}).catch(()=>({})).then(sizes=>{imageSizes=sizes}),
 ]).then(([data,projectList,awardList,diary,vitaData])=>{
  screens=data;awards=awardList;vita=vitaData;
  projects=projectList.sort(newestFirst(projectKey));
@@ -1794,7 +1794,7 @@ async function setupOpera(route){
  const controller=new AbortController();let frame=0;
  cleanupRoute=()=>{controller.abort();cancelAnimationFrame(frame)};
  try{
-  const response=await fetch(`assets/project-layouts/${route}.svg?v=nm-anwendung-20261203`,{signal:controller.signal});
+  const response=await fetch(`assets/project-layouts/${route}.svg?v=radkultur-20261204`,{signal:controller.signal});
   if(!response.ok)throw Error('Projektseite konnte nicht geladen werden.');
   const body=await response.text();if(controller.signal.aborted)return;
   if(typeof body==='string')main.innerHTML=body;else main.replaceChildren(buildProjectPage(body[route]));

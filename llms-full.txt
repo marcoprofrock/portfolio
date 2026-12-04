@@ -336,6 +336,30 @@ the logo is built from the icons of the landesdesign and set in its typefaces, b
 - design: marco pröfrock
 - based on: landesdesign baden-württemberg by strichpunkt
 
+## radkultur
+
+https://marco.ad/archive/radkultur/  
+nvbw | verkehrsministerium bw · corporate design · 2025
+
+### problem
+
+radkultur, the cycling initiative of the state of baden-württemberg, was known for its striking magenta look. but the old design could not be reconciled with the new design of the land baden-württemberg.
+
+### idea
+
+a rebranding on the basis of the design of the land baden-württemberg: keep what makes radkultur recognisable, adopt what ties it to the state.
+
+### solution
+
+magenta stays and is joined by mittelblau as a second primary colour, with a secondary palette in place of the state's yellow. bicycle logo, keyvisual and icons follow the 12° bevel of the state's typeface bawue sans. the keyvisual sets the claim »hier fahren wir rad« in four slanted colour boxes; one line can be swapped – »in stuttgart fahren wir rad«, »hier reparieren wir rad«.
+
+### credits
+
+- agency: scholz & friends
+- creative direction: lucie ilg, marie walendy
+- design: marco pröfrock, carolin scherer
+- based on: design of the land baden-württemberg by strichpunkt
+
 ## Vita
 
 https://marco.ad/vita/

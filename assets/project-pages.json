@@ -2075,5 +2075,77 @@
         "landesdesign baden-württemberg by strichpunkt"
       ]
     ]
+  },
+  "radkultur": {
+    "title": "radkultur",
+    "logo_width": 311.41,
+    "sections": [
+      {
+        "label": "problem",
+        "text": "radkultur, the cycling initiative of the state of baden-württemberg, was known for its striking magenta look. but the old design could not be reconciled with the new design of the land baden-württemberg."
+      },
+      {
+        "label": "idea",
+        "text": "a rebranding on the basis of the design of the land baden-württemberg: keep what makes radkultur recognisable, adopt what ties it to the state."
+      },
+      {
+        "label": "solution",
+        "text": "magenta stays and is joined by mittelblau as a second primary colour, with a secondary palette in place of the state's yellow. bicycle logo, keyvisual and icons follow the 12° bevel of the state's typeface bawue sans. the keyvisual sets the claim »hier fahren wir rad« in four slanted colour boxes; one line can be swapped – »in stuttgart fahren wir rad«, »hier reparieren wir rad«."
+      }
+    ],
+    "images": [
+      "assets/projects/radkultur/01_logo.webp",
+      "assets/projects/radkultur/02_showreel.mp4",
+      "assets/projects/radkultur/03_trikot.webp",
+      "assets/projects/radkultur/04_farbwelt.webp",
+      "assets/projects/radkultur/05_typografie.webp",
+      "assets/projects/radkultur/06_anwendungen.webp",
+      "assets/projects/radkultur/07_mockups.webp",
+      "assets/projects/radkultur/08_keyvisual.webp",
+      "assets/projects/radkultur/09_schrift.webp",
+      "assets/projects/radkultur/10_bildwelt.webp"
+    ],
+    "videos": [],
+    "image_layout": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      [
+        559.65,
+        2835.82,
+        778.73,
+        348.09
+      ],
+      [
+        855.77,
+        3212.15,
+        1037.85,
+        583.79
+      ]
+    ],
+    "source": "radkultur styleguide brandboard (11/2026), radkultur brandbook (02/2026) and logo kit; rules not set there after design.landbw.de.",
+    "credits": [
+      [
+        "agency",
+        "scholz & friends"
+      ],
+      [
+        "creative direction",
+        "lucie ilg, marie walendy"
+      ],
+      [
+        "design",
+        "marco pröfrock, carolin scherer"
+      ],
+      [
+        "based on",
+        "design of the land baden-württemberg by strichpunkt"
+      ]
+    ]
   }
 }

@@ -178,5 +178,16 @@
     "preview_video": "assets/projects/neue-mobilitaet/02_showreel.mp4",
     "awards": [],
     "status": "published"
+  },
+  {
+    "title": "radkultur",
+    "client": "nvbw | verkehrsministerium bw",
+    "area": "corporate design",
+    "year": "2025",
+    "url": "#radkultur",
+    "preview": "assets/previews/radkultur.webp",
+    "preview_video": "assets/projects/radkultur/02_showreel.mp4",
+    "awards": [],
+    "status": "published"
   }
 ]
