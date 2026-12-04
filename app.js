@@ -718,6 +718,10 @@ function setupArchive(){
  // included — the page stays open underneath until further projects arrive.
  // Projects behind the password get a table of their own further down, headed “confidential” (Marco, 27.10.2026).
  const sealed=projects.filter(project=>privateArea?.routes.includes(project.url.slice(1))),shown=projects.filter(project=>!sealed.includes(project));
+ // More rows than the drawing has (18 since radkultur, 04.12.2026): the drawn pitch and baseline carry on below.
+ while(boundaries.length<projects.length+4){const n=boundaries.length;boundaries.push(boundaries[n-1]+boundaries[n-2]-boundaries[n-3])}
+ while(baselines.length<boundaries.length-1){const i=baselines.length;baselines.push(boundaries[i]+baselines[i-1]-boundaries[i-1])}
+ for(let i=lines.length;i<=shown.length;i++){const line=lines[0].cloneNode();line.setAttribute('y1',boundaries[i]);line.setAttribute('y2',boundaries[i]);content.append(line)}
  lines.slice(shown.length+1).forEach(line=>line.remove());
  for(const n of [...content.querySelectorAll('text')]){
   const [,y]=coordinates(n);if(y>260 || ['client','area','year'].includes(n.textContent))n.remove();
@@ -795,6 +799,10 @@ function setupArchive(){
   table.append(row);
  });
  if(!privateArea)privateMore(26.38,middle);
+ // The page grows with the list: the drawing is 1080 high, and below it neither the confidential table nor “more”
+ // could be scrolled to (Marco, 04.12.2026). Under the lowest row (or “more”) the 46.44 of the diary, then the foot.
+ const lowest=Math.max(...placed.map(row=>row[3]),privateArea?0:middle+30);
+ svg.setAttribute('viewBox',`0 0 1920 ${Math.max(1080,lowest+46.44+58.08).toFixed(2)}`);
 }
 // The list follows the film strip: head rule from diary.svg, every row ends where its frame ends.
 const diaryFirst=332.53;

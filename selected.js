@@ -18,9 +18,9 @@
    [1,2,3,4,5,6,7].map(n=>"assets/projects/shake-the-system/image-"+n+".webp")],
   // still = the shoe without its line, frame 243 of the reel, just before "NO SHOE." (Marco, 04.12.2026)
   ['vote2cop','#vote2cop','assets/projects/vote2cop/02_showreel','assets/projects/vote2cop/02_showreel-shoe.webp'],
-  // radkultur in place of sentry since 04.12.2026 (Marco). Still = the jersey with the keyvisual (brandbook photo, Marco's
-  // crop widened to 16:9); the reel plays on hover.
-  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/work_trikot.webp'],
+  // radkultur in place of sentry since 04.12.2026 (Marco). Still = the jersey with the keyvisual (brandbook photo, full
+  // width, 16:9 cut at y 229–1076 so the whole keyvisual is on it, Marco); the reel plays on hover.
+  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/work_trikot-2.webp'],
  ];
  // Desktop: three columns, two rows — s-neo, 500l/s, shake the system on top; i love stuttgart, vote2cop, radkultur below.
  const cell=[[0,0],[0,1],[1,0],[2,0],[1,1],[2,1]];
