@@ -11,12 +11,15 @@
   ['s-neo','#s-neo','assets/projects/s-neo/00_showreel'],
   ['i love stuttgart','#i-love-stuttgart','assets/projects/i-love-stuttgart/02_spots'],
   ['500l/s','#500ls','assets/projects/500ls/00_showreel'],
-  // hope in action here since 27.10.2026 (Marco).
-  ['hope in action','#hope-in-action','assets/projects/hope-in-action/02_showreel'],
+  // shake the system (oatly) in place of hope in action since 04.12.2026 (Marco): no reel, only its still (image-3,
+  // shaker and refill, Marco's pick), so nothing plays on hover.
+  ['shake the system','#shake-the-system','','assets/projects/shake-the-system/image-3.webp'],
   ['vote2cop','#vote2cop','assets/projects/vote2cop/02_showreel','assets/projects/vote2cop/02_showreel-type.webp'],
-  ['sentry','#sentry','assets/projects/sentry/02_showreel'],
+  // radkultur in place of sentry since 04.12.2026 (Marco). Still = the keyvisual on Hellgrau, frame 582 of the reel
+  // (Marco's pick); the reel plays on hover.
+  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/02_showreel-kv.webp'],
  ];
- // Desktop: three columns, two rows — s-neo, 500l/s, hope in action on top; i love stuttgart, vote2cop, sentry below.
+ // Desktop: three columns, two rows — s-neo, 500l/s, shake the system on top; i love stuttgart, vote2cop, radkultur below.
  const cell=[[0,0],[0,1],[1,0],[2,0],[1,1],[2,1]];
  const L=26.38,GAP=26.38,CAP=60,TOP=134.84;
  // Both rows between 134.84 and the foot (1080 − 58.08), so the page does not scroll up and down. In a window flatter
