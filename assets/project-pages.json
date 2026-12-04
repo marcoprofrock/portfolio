@@ -2099,6 +2099,7 @@
       "assets/projects/radkultur/03_trikot.webp",
       "assets/projects/radkultur/04_farbwelt.webp",
       "assets/projects/radkultur/05_typografie.webp",
+      "assets/projects/radkultur/11_bildmarke.mp4",
       "assets/projects/radkultur/06_anwendungen.webp",
       "assets/projects/radkultur/07_mockups.webp",
       "assets/projects/radkultur/08_keyvisual.webp",
@@ -2112,18 +2113,39 @@
       null,
       null,
       null,
-      null,
-      null,
-      null,
+      [
+        1214.38,
+        1619.46,
+        568.76,
+        319.93
+      ],
+      [
+        720.56,
+        2016.81,
+        551.64,
+        310.3
+      ],
+      [
+        1312.69,
+        1972.1,
+        580.93,
+        871.97
+      ],
+      [
+        26.38,
+        2359.82,
+        1037.85,
+        583.79
+      ],
       [
         559.65,
-        2835.82,
+        3059.68,
         778.73,
         348.09
       ],
       [
         855.77,
-        3212.15,
+        3436.01,
         1037.85,
         583.79
       ]
