@@ -2099,12 +2099,12 @@
       "assets/projects/radkultur/03_trikot.webp",
       "assets/projects/radkultur/11_bildmarke.mp4",
       "assets/projects/radkultur/05_typografie.webp",
-      "assets/projects/radkultur/12_farbwelt.mp4",
       "assets/projects/radkultur/06_anwendungen.webp",
       "assets/projects/radkultur/07_mockups.webp",
       "assets/projects/radkultur/13_keyvisual.mp4",
       "assets/projects/radkultur/09_schrift.webp",
-      "assets/projects/radkultur/10_bildwelt.webp"
+      "assets/projects/radkultur/10_bildwelt.webp",
+      "assets/projects/radkultur/12_farbwelt.mp4"
     ],
     "videos": [],
     "image_layout": [
@@ -2119,40 +2119,40 @@
       ],
       null,
       [
-        1214.38,
-        1619.46,
-        568.76,
-        319.93
-      ],
-      [
         720.56,
-        2016.81,
+        1792.95,
         551.64,
         310.3
       ],
       [
         1312.69,
-        1972.1,
+        1748.24,
         580.93,
         871.97
       ],
       [
         26.38,
-        2359.82,
+        2135.96,
         1037.85,
         583.79
       ],
       [
         559.65,
-        3059.68,
+        2835.82,
         778.73,
         348.09
       ],
       [
         855.77,
-        3436.01,
+        3212.15,
         1037.85,
         583.79
+      ],
+      [
+        202.85,
+        4039.03,
+        831.2,
+        467.55
       ]
     ],
     "source": "radkultur styleguide brandboard (11/2026), radkultur brandbook (02/2026) and logo kit; rules not set there after design.landbw.de.",
@@ -2173,6 +2173,26 @@
         "based on",
         "design of the land baden-württemberg by strichpunkt"
       ]
+    ],
+    "texts": [
+      {
+        "x": 28.45,
+        "y": 1306.69,
+        "width": 150,
+        "text": "usage of the minimalistic logo version"
+      },
+      {
+        "x": 1088.63,
+        "y": 2170,
+        "width": 150,
+        "text": "the keyvisual: built on the width of the i, lines shift but always overlap"
+      },
+      {
+        "x": 28.45,
+        "y": 4053.03,
+        "width": 150,
+        "text": "the colour world: primary colours first, tints in 20 % steps"
+      }
     ]
   }
 }
