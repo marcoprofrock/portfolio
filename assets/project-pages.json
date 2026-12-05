@@ -2096,61 +2096,87 @@
     "images": [
       "assets/projects/radkultur/01_logo.webp",
       "assets/projects/radkultur/02_showreel.mp4",
-      "assets/projects/radkultur/03_trikot.webp",
-      "assets/projects/radkultur/11_bildmarke.mp4",
-      "assets/projects/radkultur/14_typografie.mp4",
       "assets/projects/radkultur/06_anwendungen.webp",
       "assets/projects/radkultur/07_mockups.webp",
+      "assets/projects/radkultur/14_typografie.mp4",
+      "assets/projects/radkultur/17_foto_rucksack.webp",
       "assets/projects/radkultur/13_keyvisual.mp4",
-      "assets/projects/radkultur/10_bildwelt.webp",
-      "assets/projects/radkultur/12_farbwelt.mp4"
+      "assets/projects/radkultur/03_trikot.webp",
+      "assets/projects/radkultur/11_bildmarke.mp4",
+      "assets/projects/radkultur/16_foto_mann.webp",
+      "assets/projects/radkultur/12_farbwelt.mp4",
+      "assets/projects/radkultur/15_foto_vater-kind.webp",
+      "assets/projects/radkultur/18_bildwelt.mp4"
     ],
     "videos": [],
     "image_layout": [
       null,
       null,
-      null,
-      [
-        202.85,
-        1292.69,
-        831.2,
-        467.55
-      ],
-      [
-        1213.53,
-        1204.2,
-        680.09,
-        382.55
-      ],
       [
         720.56,
-        1792.95,
+        1337.4,
         551.64,
         310.3
       ],
       [
         1312.69,
-        1748.24,
+        1292.69,
         580.93,
         871.97
       ],
       [
         26.38,
-        2135.96,
+        1680.41,
         1037.85,
         583.79
+      ],
+      [
+        559.65,
+        2380.27,
+        778.73,
+        348.09
       ],
       [
         855.77,
-        2835.82,
+        2756.6,
         1037.85,
         583.79
       ],
       [
+        494.12,
+        3062.53,
+        331.8,
+        488.24
+      ],
+      [
         202.85,
-        3662.7,
+        3583.48,
         831.2,
         467.55
+      ],
+      [
+        1214.38,
+        3494.99,
+        568.76,
+        382.55
+      ],
+      [
+        26.38,
+        4426.75,
+        1037.85,
+        583.79
+      ],
+      [
+        559.65,
+        5126.61,
+        778.73,
+        348.09
+      ],
+      [
+        855.77,
+        5502.94,
+        1037.85,
+        583.79
       ]
     ],
     "source": "radkultur styleguide brandboard (11/2026), radkultur brandbook (02/2026) and logo kit; rules not set there after design.landbw.de.",
@@ -2175,28 +2201,49 @@
     "texts": [
       {
         "x": 28.45,
-        "y": 1306.69,
+        "y": 3597.48,
         "width": 150,
         "text": "usage of the minimalistic logo version"
       },
       {
-        "x": 1213.53,
-        "y": 1616.75,
-        "width": 300,
+        "x": 1088.63,
+        "y": 1694.41,
+        "width": 150,
         "text": "the typeface bawue sans: bevelled stroke ends, six weights, a clear hierarchy"
       },
       {
-        "x": 1088.63,
-        "y": 2170,
+        "x": 681.37,
+        "y": 2770.6,
         "width": 150,
         "text": "the keyvisual: built on the width of the i, lines shift but always overlap"
       },
       {
-        "x": 28.45,
-        "y": 3676.7,
+        "x": 1088.63,
+        "y": 4440.75,
         "width": 150,
         "text": "the colour world: primary colours first, tints in 20 % steps"
+      },
+      {
+        "x": 681.37,
+        "y": 5516.94,
+        "width": 150,
+        "text": "the imagery: natural, authentic, always with a helmet, in baden-württemberg"
       }
+    ],
+    "mobile_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
     ]
   }
 }
