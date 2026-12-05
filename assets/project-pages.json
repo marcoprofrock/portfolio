@@ -2098,11 +2098,10 @@
       "assets/projects/radkultur/02_showreel.mp4",
       "assets/projects/radkultur/03_trikot.webp",
       "assets/projects/radkultur/11_bildmarke.mp4",
-      "assets/projects/radkultur/05_typografie.webp",
+      "assets/projects/radkultur/14_typografie.mp4",
       "assets/projects/radkultur/06_anwendungen.webp",
       "assets/projects/radkultur/07_mockups.webp",
       "assets/projects/radkultur/13_keyvisual.mp4",
-      "assets/projects/radkultur/09_schrift.webp",
       "assets/projects/radkultur/10_bildwelt.webp",
       "assets/projects/radkultur/12_farbwelt.mp4"
     ],
@@ -2117,7 +2116,12 @@
         831.2,
         467.55
       ],
-      null,
+      [
+        1213.53,
+        1204.2,
+        680.09,
+        382.55
+      ],
       [
         720.56,
         1792.95,
@@ -2137,20 +2141,14 @@
         583.79
       ],
       [
-        559.65,
-        2835.82,
-        778.73,
-        348.09
-      ],
-      [
         855.77,
-        3212.15,
+        2835.82,
         1037.85,
         583.79
       ],
       [
         202.85,
-        4039.03,
+        3662.7,
         831.2,
         467.55
       ]
@@ -2182,6 +2180,12 @@
         "text": "usage of the minimalistic logo version"
       },
       {
+        "x": 1213.53,
+        "y": 1616.75,
+        "width": 300,
+        "text": "the typeface bawue sans: bevelled stroke ends, six weights, a clear hierarchy"
+      },
+      {
         "x": 1088.63,
         "y": 2170,
         "width": 150,
@@ -2189,7 +2193,7 @@
       },
       {
         "x": 28.45,
-        "y": 4053.03,
+        "y": 3676.7,
         "width": 150,
         "text": "the colour world: primary colours first, tints in 20 % steps"
       }
