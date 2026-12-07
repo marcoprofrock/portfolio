@@ -46,6 +46,8 @@ const dropAnalytics=()=>{
 };
 function askConsent(){
  if(document.querySelector('.consent'))return;
+ // The intro on the desktop home plays first (intro.js sends 'intro-done', Marco 07.12.2026).
+ if(document.documentElement.classList.contains('intro-on')){addEventListener('intro-done',askConsent,{once:true});return}
  const layer=document.createElement('div');layer.className='consent';
  layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','cookies');
  layer.innerHTML='<button type="button" data-choice="accepted">accept cookies</button><button type="button" data-choice="declined">decline cookies</button>';
