@@ -10,19 +10,20 @@
   // Its reel is the three spots joined into one film (02_spots), the only 16:9 film of the case.
   ['s-neo','#s-neo','assets/projects/s-neo/00_showreel'],
   ['i love stuttgart','#i-love-stuttgart','assets/projects/i-love-stuttgart/02_spots'],
-  // still = the u-bahn poster (Marco, 04.12.2026), the reel on hover
-  ['500l/s','#500ls','assets/projects/500ls/00_showreel','assets/projects/500ls/05_6953b6c6.webp'],
+  // radkultur in place of sentry since 04.12.2026 (Marco); top middle since 07.12.2026, swapped with 500l/s (Marco).
+  // Still = the jersey with the keyvisual (brandbook photo, full width, 16:9 cut at y 229–1076 so the whole keyvisual
+  // is on it, Marco); the reel plays on hover.
+  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/work_trikot-2.webp'],
   // shake the system (oatly) in place of hope in action since 04.12.2026 (Marco). No reel: the still is the sticker
   // close-up; on hover every picture of the case shows for 0.7 s, then the next (Marco).
   ['shake the system','#shake-the-system','','assets/projects/shake-the-system/image-4.webp',
    [1,2,3,4,5,6,7].map(n=>"assets/projects/shake-the-system/image-"+n+".webp")],
   // still = the shoe without its line, frame 243 of the reel, just before "NO SHOE." (Marco, 04.12.2026)
   ['vote2cop','#vote2cop','assets/projects/vote2cop/02_showreel','assets/projects/vote2cop/02_showreel-shoe.webp'],
-  // radkultur in place of sentry since 04.12.2026 (Marco). Still = the jersey with the keyvisual (brandbook photo, full
-  // width, 16:9 cut at y 229–1076 so the whole keyvisual is on it, Marco); the reel plays on hover.
-  ['radkultur','#radkultur','assets/projects/radkultur/02_showreel','assets/projects/radkultur/work_trikot-2.webp'],
+  // still = the u-bahn poster (Marco, 04.12.2026), the reel on hover; bottom right since 07.12.2026 (Marco)
+  ['500l/s','#500ls','assets/projects/500ls/00_showreel','assets/projects/500ls/05_6953b6c6.webp'],
  ];
- // Desktop: three columns, two rows — s-neo, 500l/s, shake the system on top; i love stuttgart, vote2cop, radkultur below.
+ // Desktop: three columns, two rows — s-neo, radkultur, shake the system on top; i love stuttgart, vote2cop, 500l/s below.
  const cell=[[0,0],[0,1],[1,0],[2,0],[1,1],[2,1]];
  const L=26.38,GAP=26.38,CAP=60,TOP=134.84;
  // Both rows between 134.84 and the foot (1080 − 58.08), so the page does not scroll up and down. In a window flatter
