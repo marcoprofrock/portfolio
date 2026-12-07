@@ -12,6 +12,8 @@
 .selected-name{position:relative;display:block;margin-top:15px;font-size:19px;line-height:19px}
 /* “published” centred under the frame on the name line (Marco, 24.11.2026). */
 .selected-status{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap}
+/* the number of awards, flush right on the name line (Marco, 07.12.2026) */
+.selected-awards{position:absolute;right:0;top:0;white-space:nowrap}
 .selected-work:hover .selected-name,.selected-work:focus-visible .selected-name{opacity:.2}
 /* “more work” over a black pill with the white outline of the foot buttons. */
 .selected-more{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(-50%);font-size:19px;line-height:23px}

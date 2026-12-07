@@ -32,11 +32,15 @@
  const size=()=>{const view=Math.min(1080,document.documentElement.clientHeight/(window.innerWidth/1920)),H=(view-58.08-TOP-2*CAP)/2;return [H,H*16/9]};
  const H0=(1080-58.08-TOP-2*CAP)/2,FIELD=1893.62-(L+2*H0*16/9+GAP);
  // “[published]” centred on the name line under the cases that ran (Marco, 24.11.2026), like the archive's status column.
- const published=new Set(["#s-neo","#i-love-stuttgart","#radkultur"]);   // radkultur since 04.12.2026
+ // radkultur since 04.12.2026. The rest says “[spec work]” (Marco, 07.12.2026; competition entries count as spec work).
+ const status={"#s-neo":"published","#i-love-stuttgart":"published","#radkultur":"published","#shake-the-system":"spec work","#vote2cop":"spec work","#500ls":"spec work"};
+ // Honours as a number in text, flush right on the name line (Marco, 07.12.2026: “zahl als text”, word “honours”). 500l/s = the five
+ // marks of its page (tdc annual, adc young ones, adc talent, comm, gdg exhibition); vote2cop = 2× honorable mention.
+ const awardCount={"#500ls":5,"#vote2cop":2};
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frame=(title,url,file,still,height,video,slides)=>{
   const a=document.createElement('a');a.href=url;a.className='selected-work';
-  a.innerHTML=`<span class="selected-frame" style="height:${height}px"><img src="${still}" alt="">${file?`<video src="${file}.mp4" muted loop playsinline ${video} aria-hidden="true"></video>`:''}${slides?'<img class="selected-slide" alt="" aria-hidden="true">':''}</span><span class="selected-name"><span>${title}</span>${published.has(url)?'<span class="selected-status">[published]</span>':''}</span>`;
+  a.innerHTML=`<span class="selected-frame" style="height:${height}px"><img src="${still}" alt="">${file?`<video src="${file}.mp4" muted loop playsinline ${video} aria-hidden="true"></video>`:''}${slides?'<img class="selected-slide" alt="" aria-hidden="true">':''}</span><span class="selected-name"><span>${title}</span>${status[url]?`<span class="selected-status">[${status[url]}]</span>`:''}${awardCount[url]?`<span class="selected-awards">${awardCount[url]} honours</span>`:''}</span>`;
   const v=a.querySelector('video');if(v){v.muted=true;v.addEventListener('playing',()=>v.classList.add('ready'))}
   return [a,v];
  };
