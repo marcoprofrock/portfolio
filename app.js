@@ -309,6 +309,21 @@ function render(){
  if(route==='home'&&!mobile)cleanupRoute=window.homeSnake?.(main.querySelector('svg'))||(()=>{});
  // A pill to work under the intro (Marco, 07.12.2026); desktop only, a phone has no work page.
  if(route==='home'&&!mobile){const pill=document.createElement('a');pill.className='home-work';pill.href='#work';pill.textContent='work';main.append(pill)}
+ // “bookable” in the intro sits in a black outline pill that leads to contact (Marco, 07.12.2026), desktop and phone.
+ // Measured once the face has loaded: the pill is the word's own line box, 10 wider on each side like the pills.
+ if(route==='home')document.fonts.ready.then(()=>{
+  const svg=main.querySelector('svg'),line=svg&&[...svg.querySelectorAll('tspan')].find(n=>n.textContent.includes('bookable'));
+  if(!line||svg.querySelector('.bookable-pill'))return;
+  // The word moves half a font size right (10 at the desktop's 20 px) and the rest of the line as much again, so the
+  // pill keeps one space to its neighbours; on the phone the larger type gets a proportionally larger pad.
+  const text=line.closest('text'),all=line.textContent,at=all.indexOf('bookable'),pad=(+line.closest('text').getAttribute('font-size')||20)/2,word=svgNode('tspan',{dx:pad},'bookable');
+  line.replaceChildren(all.slice(0,at),word,svgNode('tspan',{dx:pad},all.slice(at+8)));
+  const first=word.getExtentOfChar(0),last=word.getExtentOfChar(7);
+  const link=svgNode('a',{href:'#contact',class:'bookable-pill','aria-label':'bookable: contact'});
+  if(text.getAttribute('transform'))link.setAttribute('transform',text.getAttribute('transform'));
+  link.append(svgNode('rect',{x:first.x-pad,y:first.y,width:last.x+last.width-first.x+2*pad,height:first.height,rx:first.height/2,fill:'transparent',stroke:'#000','stroke-width':1}));
+  text.after(link);
+ });
  if(route==='archive')mobile?setupMobileArchive():setupArchive();
  // Four focus projects with their reels (Marco, 14.10.): selected.js.
  if(route==='work'&&!mobile)window.selectedWorks?.(main);
