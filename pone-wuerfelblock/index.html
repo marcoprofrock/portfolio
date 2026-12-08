@@ -42,6 +42,11 @@
 <script>
 (() => {
   const KEY = "poneblock.key.v1";
+  // Intro-Bilder (öffentliche Dateien) schon laden, während das Passwort eingetippt wird
+  window.__introPreload = [];
+  fetch("assets/intro/info.json").then((r) => r.json()).then((info) => {
+    for (let i = 1; i <= info.frames; i++) { const im = new Image(); im.src = "assets/intro/f_" + String(i).padStart(3, "0") + ".jpg"; window.__introPreload.push(im); }
+  }).catch(() => {});
   const gate = document.getElementById("gate");
   let sealed;
   const getSealed = () => sealed || (sealed = fetch("app.sealed", { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }));
