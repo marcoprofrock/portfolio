@@ -731,4 +731,5 @@ body { --paper-2: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
 .setup-head { padding-bottom: 16px; border-bottom: 2px dotted var(--ink-line); }
 
 /* Intro: ganze Seite weiß, auch hinter Statusleiste und Safari-Leisten */
-html.intro-on, html.intro-on body { background: #fff; }
+html, body { transition: background-color .35s ease; }
+html:not(.app-on), html:not(.app-on) body { background: #fff; }
