@@ -729,3 +729,6 @@ body { --paper-2: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
 
 /* Linie unter Logo und Sternen auf der Startseite, wie die Kopflinie im Block */
 .setup-head { padding-bottom: 16px; border-bottom: 2px dotted var(--ink-line); }
+
+/* Intro: ganze Seite weiß, auch hinter Statusleiste und Safari-Leisten */
+html.intro-on, html.intro-on body { background: #fff; }

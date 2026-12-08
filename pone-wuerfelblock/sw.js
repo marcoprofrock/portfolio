@@ -1,5 +1,5 @@
 /* Pone Block Service Worker: offline-fähig, online immer aktuell (network first). */
-const CACHE = "poneblock-v25-live";
+const CACHE = "poneblock-v26-live";
 const SHELL = [
   "./", "index.html", "style.css", "app.sealed", "manifest.webmanifest",
   "assets/logo.svg", "assets/riso.png", "assets/intro/info.json",
