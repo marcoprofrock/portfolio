@@ -3,6 +3,7 @@ Allow: /
 Disallow: /500ls/
 Disallow: /kniffel/
 Disallow: /pwbapp/
+Disallow: /pone-wuerfelblock/
 Disallow: /io/
 
 Sitemap: https://marco.ad/sitemap.xml

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Pone Block</title>
+<meta name="description" content="Der digitale Würfelblock von Pone. Ihr würfelt mit dem Anhänger, der Block rechnet.">
+<meta name="theme-color" content="#FBF8F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pone Block">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+  .gate { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--paper); z-index: 100; }
+  .gate form { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 14px; }
+  .gate h1 { margin: 0; font-size: 22px; font-weight: 900; color: var(--ink); }
+  .gate p { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #6b645d; line-height: 1.4; }
+  .gate input { height: 52px; border: 0; border-bottom: 2px dotted var(--ink-line); background: transparent; font: 800 18px var(--font); color: var(--ink); outline: none; padding: 0 4px; }
+  .gate input:focus { border-bottom-style: solid; border-bottom-color: var(--ink); }
+  .gate button { height: 54px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font: 900 18px var(--font); }
+  .gate .err { color: #E5443A; font-size: 14px; font-weight: 800; min-height: 18px; margin: 0; }
+  .gate[hidden] { display: none; }
+</style>
+</head>
+<body class="theme-braun">
+<div class="gate" id="gate" hidden>
+  <form id="gateForm" autocomplete="off">
+    <h1>Privater Entwurf</h1>
+    <p>Diese Seite ist ein nicht öffentlicher Konzeptentwurf. Bitte das Passwort aus der Mail eingeben.</p>
+    <input id="gatePw" type="password" placeholder="Passwort" aria-label="Passwort" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit">Öffnen</button>
+    <p class="err" id="gateErr" aria-live="polite"></p>
+  </form>
+</div>
+<script>
+(() => {
+  const KEY = "poneblock.key.v1";
+  const gate = document.getElementById("gate");
+  let sealed;
+  const getSealed = () => sealed || (sealed = fetch("app.sealed", { cache: "no-cache" }).then((r) => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }));
+  const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function open(rawKey) {
+    const buf = await getSealed();
+    const key = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(16, 28) }, key, buf.slice(28));
+    const { body, js } = JSON.parse(new TextDecoder().decode(plain));
+    gate.remove();
+    document.body.insertAdjacentHTML("afterbegin", body);
+    const s = document.createElement("script"); s.textContent = js; document.body.appendChild(s);
+  }
+  async function derive(pw) {
+    const buf = await getSealed();
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: buf.slice(0, 16), iterations: 250000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+    return new Uint8Array(await crypto.subtle.exportKey("raw", k));
+  }
+  document.getElementById("gateForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("gateErr"); err.textContent = "";
+    try {
+      const raw = await derive(document.getElementById("gatePw").value.trim());
+      await open(raw);
+      try { localStorage.setItem(KEY, b64(raw)); } catch {}
+    } catch { err.textContent = "Das Passwort stimmt leider nicht."; }
+  });
+  const saved = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
+  (saved ? open(unb64(saved)) : Promise.reject()).catch(() => {
+    try { localStorage.removeItem(KEY); } catch {}
+    gate.hidden = false; document.getElementById("gatePw").focus();
+  });
+})();
+</script>
+</body>
+</html>
