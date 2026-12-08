@@ -1,9 +1,9 @@
 /* Pone Block Service Worker: offline-fähig, online immer aktuell (network first). */
-const CACHE = "poneblock-v26-live";
+const CACHE = "poneblock-v27-live";
 const SHELL = [
   "./", "index.html", "style.css", "app.sealed", "manifest.webmanifest",
   "assets/logo.svg", "assets/riso.png", "assets/intro/info.json",
-  ...Array.from({ length: 154 }, (_, i) => `assets/intro/f_${String(i + 1).padStart(3, "0")}.jpg`),
+  "assets/intro/frames.bin",
   "assets/fonts/nunito.woff2", "assets/fonts/script.woff2",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",
   ...["butter-orange","bubble-gum-lychee","aqua-ocean","elderberry-butter","blue-blue","chrome","dice-game-block"].map(h => `assets/products/${h}.jpg`)
