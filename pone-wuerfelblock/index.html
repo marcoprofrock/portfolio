@@ -77,6 +77,8 @@
   const saved = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
   (saved ? open(unb64(saved)) : Promise.reject()).catch(() => {
     try { localStorage.removeItem(KEY); } catch {}
+    // alter Schlüssel passt nicht mehr: auch zwischengespeicherte alte Fassungen löschen
+    if (saved && window.caches) caches.keys().then((ks) => ks.filter((k) => k.startsWith("poneblock")).forEach((k) => caches.delete(k))).catch(() => {});
     gate.hidden = false; document.getElementById("gatePw").focus();
   });
 })();
