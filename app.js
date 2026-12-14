@@ -449,14 +449,16 @@ function setupVita(){
  // Education and experience: span of time, mark, name and the further details on columns as wide as their
  // widest entry; the mark fits between span and name with its gaps.
  const rows=vita.block.rows.map(line=>{
-  if(line.parts.length<2)return {y:line.y,cells:[line.parts[0].t],head:true};
+  // A heading is a single piece on the date column; a row without a date continues the entry above it (Marco, 14.12.).
+  if(line.parts.length<2&&line.parts[0].x<180)return {y:line.y,cells:[line.parts[0].t],head:true};
   const date=line.parts.filter(part=>part.x<180).map(part=>part.t).join(' ').replace(/\s*—\s*/,' — ');
   return {y:line.y,logo:line.logo,cells:[date,...line.parts.filter(part=>part.x>=180).map(part=>part.t)]};
  });
  const body=rows.filter(r=>!r.head),dateW=Math.max(...body.map(r=>shown(r.cells[0],20)));
  const nameX=dateW+vitaColGap+vitaMark+vitaBlockGap;
  const sectionXs=section=>{const xs=[0,nameX];const n=Math.max(...section.map(r=>r.cells.length));
-  for(let i=2;i<n;i++)xs.push(xs[i-1]+Math.max(...section.map(r=>r.cells[i-1]?shown(r.cells[i-1],20):0))+vitaColGap);return xs};
+  // A cell that closes its row (the clients lines) runs on and does not widen its column.
+  for(let i=2;i<n;i++)xs.push(xs[i-1]+Math.max(...section.map(r=>r.cells[i-1]&&r.cells.length>i?shown(r.cells[i-1],20):0))+vitaColGap);return xs};
  let section=[];const sections=[];
  for(const r of rows){if(r.head){section=[];sections.push(section)}else section.push(r)}
  for(const sec of sections){const xs=sectionXs(sec);sec.forEach(r=>r.xs=xs)}
@@ -465,6 +467,8 @@ function setupVita(){
   r.cells.forEach((t,i)=>label(vita.block.x+r.xs[i],vita.block.y+r.y,t));
   if(r.logo)drawMark(r.logo,vita.block.x+nameX-vitaBlockGap,vita.block.y+r.y);
  }
+ // Education and experience belong to the top block however far they run (Marco, 14.12.).
+ const blockNodes=[...list.childNodes];
  const columnMarkRight=vita.block.x+nameX-vitaBlockGap;
  const columnsX=columnMarkRight+(vita.columns.x-(vita.block.x+190.02-vitaBlockGap));
  const awardColumns=columns(vita.awards.entries);
@@ -493,7 +497,9 @@ function setupVita(){
  // The rules that reach a side run off the page (Marco, 03.10.).
  // A third rule closes the awards (Marco, 03.10.), from the upright to the right edge, as far below the last award
  // as the rule across the left stands below the last row of experience.
- const upright=(leftRight+awardsLeft)/2,lastRow=vita.block.y+vita.block.rows.at(-1).y;
+ // The rules stand where the drawing put them: below the last row of experience as drawn (237.6), not as long as
+ // the list runs now. A longer list scrolls inside its own block (Marco, 14.12.); the other blocks stay put.
+ const upright=(leftRight+awardsLeft)/2,lastRow=vita.block.y+237.6;
  const across=(lastRow+5+vita.columns.y-14)/2,rule=attrs=>list.append(svgNode('line',{...attrs,stroke:'black','stroke-width':.5,'stroke-opacity':.5}));
  const lastAward=vita.awards.y+vitaFirst+(vita.awards.entries.length-1)*vitaStep,under=lastAward+(across-lastRow);
  rule({x1:upright,y1:61,x2:upright,y2:1080});
@@ -506,14 +512,14 @@ function setupVita(){
  const over=vita.awards.y-(vita.columns.y-across),lowerUpright=columnMarkRight-vitaMark-(awardsLeft-upright);
  rule({x1:upright,y1:over,x2:1920,y2:over});
  rule({x1:lowerUpright,y1:across,x2:lowerUpright,y2:1080});
- vitaBoxes(list,[[0,61,upright,across],[lowerUpright,across,upright,1080],[upright,over,1920,underAt]]);
+ vitaBoxes(list,[[0,61,upright,across],[lowerUpright,across,upright,1080],[upright,over,1920,underAt]],blockNodes);
 }
 // Three windows that scroll on their own (Marco, 15.10.): education and experience; memberships, publications and
 // talks; the awards. Each is a box over its part of the page, between the rules, holding a drawing of its own with
 // the same coordinates. Below its last line a box keeps as much white as above its first, and it scrolls only
 // when its lists are longer than the box. Its foot ends where the window does, in a window flatter than 16:9 too.
 // Where more follows, the edge fades into white instead of showing a scrollbar.
-function vitaBoxes(list,regions){
+function vitaBoxes(list,regions,firstNodes=[]){
  const boxes=regions.map(([x0,y0,x1,y1])=>{
   const box=document.createElement('div');box.className='vita-box';
   const svg=svgNode('svg',{xmlns:namespace,'font-family':roman});box.append(svg);main.append(box);
@@ -523,7 +529,7 @@ function vitaBoxes(list,regions){
  for(const node of [...list.children]){
   if(node.tagName==='line')continue;
   const b=node.getBBox(),cx=b.x+b.width/2,cy=b.y+b.height/2;
-  const target=boxes.find(r=>cx>=r.x0&&cx<r.x1&&cy>=r.y0&&cy<r.y1)||boxes.find(r=>cx>=r.x0&&cx<r.x1);
+  const target=firstNodes.includes(node)?boxes[0]:boxes.find(r=>cx>=r.x0&&cx<r.x1&&cy>=r.y0&&cy<r.y1)||boxes.find(r=>cx>=r.x0&&cx<r.x1);
   if(target)target.svg.append(node);
  }
  const place=()=>{
@@ -650,6 +656,10 @@ function setupMobileVita(){
   const dates=line.parts.filter(part=>part.x<180).map(part=>part.t).join(' ');
   const fields=line.parts.filter(part=>part.x>=180).map(part=>part.t);
   if(!fields.length){section(dates);continue}
+  // a row without a mark continues the entry above it, its label (clients) in front (Marco, 14.12.)
+  // A row marked run only breaks the line for the desktop column; on the phone it flows on (the clients, 14.12.).
+  if(!line.logo&&current?.entries.length){const lines=current.entries.at(-1)[0],text=[dates,...fields].filter(Boolean).join(' ');
+   if(line.run)lines[lines.length-1]+=' '+text;else lines.push(text);continue}
   add([dates,fields[0].replace(/,$/,''),fields.slice(1).join(', ')].filter(Boolean),null);
  }
  section('awards');
@@ -1536,12 +1546,12 @@ document.addEventListener('keydown',e=>{
  }
 });
 Promise.all([
- ...['screens','projects','awards','diary','vita'].map(name=>fetch(`assets/${name}.json?v=home-intro3-20261207`).then(r=>{if(!r.ok)throw Error(`${name} could not be loaded`);return r.json()})),
+ ...['screens','projects','awards','diary','vita'].map(name=>fetch(`assets/${name}.json?v=vita-exp-20261214`).then(r=>{if(!r.ok)throw Error(`${name} could not be loaded`);return r.json()})),
  document.fonts.load('400 20px Serie57Archive').catch(()=>{}),
  fetch('assets/rotis-metrics.json?v=launch19-20261003').then(r=>{if(!r.ok)throw Error('rotis-metrics could not be loaded');return r.json()}).then(metrics=>{rotis=metrics}),
  // The sizes of the project pictures (scripts/prepare_image_sizes.py) shape the mobile project pages; without
  // them those pages still work, each picture then counts with its whole frame.
- fetch('assets/image-sizes.json?v=home-intro3-20261207').then(r=>r.ok?r.json():{}).catch(()=>({})).then(sizes=>{imageSizes=sizes}),
+ fetch('assets/image-sizes.json?v=vita-exp-20261214').then(r=>r.ok?r.json():{}).catch(()=>({})).then(sizes=>{imageSizes=sizes}),
 ]).then(([data,projectList,awardList,diary,vitaData])=>{
  screens=data;awards=awardList;vita=vitaData;
  projects=projectList.sort(newestFirst(projectKey));

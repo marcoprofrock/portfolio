@@ -497,12 +497,12 @@
       "t": "10/2026 — today"
      },
      {
-      "x": 188.96,
-      "t": "self employed, stuttgart"
+      "x": 190.02,
+      "t": "self-employed, stuttgart"
      },
      {
       "x": 432,
-      "t": "creative"
+      "t": "independent creative concept & art director"
      }
     ],
     "logo": "self"
@@ -512,54 +512,27 @@
     "parts": [
      {
       "x": 0,
-      "t": "03/2026 — 09/2026"
+      "t": "03/2024 — 09/2026"
      },
      {
       "x": 190.02,
-      "t": "scholz and friends, stuttgart, hamburg"
+      "t": "scholz & friends, stuttgart / hamburg"
      },
      {
       "x": 432,
-      "t": "creative fellow"
+      "t": "art direction · copywriting · creative concept"
      }
     ],
     "logo": "scholz"
    },
    {
-    "y": 216,
+    "y": 216.0,
     "parts": [
      {
-      "x": 0,
-      "t": "09/2024 — 03/2026"
-     },
-     {
       "x": 190.02,
-      "t": "scholz and friends, stuttgart"
-     },
-     {
-      "x": 432,
-      "t": "art director / working student"
+      "t": "plus new business & pitches"
      }
-    ],
-    "logo": "scholz"
-   },
-   {
-    "y": 237.6,
-    "parts": [
-     {
-      "x": 0,
-      "t": "03/2024 — 09/2024"
-     },
-     {
-      "x": 190.02,
-      "t": "scholz and friends, stuttgart"
-     },
-     {
-      "x": 432,
-      "t": "art director / intern"
-     }
-    ],
-    "logo": "scholz"
+    ]
    }
   ]
  }
