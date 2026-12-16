@@ -70,6 +70,9 @@ let screens,projects,awards,entries,vita,imageSizes={},activeRoute='home',viewIn
 // password field; the right password adds them to the list and hands the key to private-sw.js, which opens their
 // pictures and films for this tab. The key stays in the tab until it is closed, the password itself nowhere.
 let privateArea=null;
+// How many rows the confidential table has — PRIVATE in scripts/encrypt_private.py, which writes the number here.
+// Without the password the page stays as long as with it: that table's room is white space to scroll into (Marco, 16.12.2026).
+const sealedRows=3;
 const privateStore={get:name=>{try{return sessionStorage.getItem(name)}catch{return null}},
  set:(name,value)=>{try{value===null?sessionStorage.removeItem(name):sessionStorage.setItem(name,value)}catch{}}};
 const privateIndex=()=>fetch('assets/private/index.bin',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('no private area');return r.arrayBuffer()});
@@ -794,9 +797,9 @@ function setupArchive(){
  // row's middle (Marco: “eine Zeile mehr”). That table repeats the drawn one: head, rule, the same row heights.
  const below=boundaries[shown.length],pitch=(boundaries[shown.length+1]??below+below-boundaries[shown.length-1])-below,middle=below+pitch*1.5;
  const placed=shown.map((project,i)=>[project,baselines[i],boundaries[i],boundaries[i+1]]);
+ const headY=middle+7,rule=headY+boundaries[0]-245.96;
  if(sealed.length){
   const head=[...content.querySelectorAll('text')].find(n=>n.textContent.trim()==='projects');
-  const headY=middle+7,rule=headY+boundaries[0]-245.96;
   const title=head.cloneNode(true);title.setAttribute('transform',`translate(26.87 ${headY+.35})`);title.querySelector('tspan').textContent='confidential';
   content.append(title);
   for(const [x,label] of [[400,'client'],[775,'area'],[1233.6,'year']])content.append(svgNode('text',{x,y:headY,'font-family':lightFace,'font-weight':400,'font-size':20},label));
@@ -830,7 +833,7 @@ function setupArchive(){
  if(!privateArea)privateMore(26.38,middle);
  // The page grows with the list: the drawing is 1080 high, and below it neither the confidential table nor “more”
  // could be scrolled to (Marco, 04.12.2026). Under the lowest row (or “more”) the 46.44 of the diary, then the foot.
- const lowest=Math.max(...placed.map(row=>row[3]),privateArea?0:middle+30);
+ const lowest=Math.max(...placed.map(row=>row[3]),privateArea?0:rule+boundaries[sealedRows]-boundaries[0]);
  svg.setAttribute('viewBox',`0 0 1920 ${Math.max(1080,lowest+46.44+58.08).toFixed(2)}`);
 }
 // The list follows the film strip: head rule from diary.svg, every row ends where its frame ends.
@@ -1344,6 +1347,8 @@ function setupMobileArchive(){
   const j=i<shown?i:i-shown;
   tops.push(y);y+=(drawn[j+1]?drawn[j+1]-drawn[j]:91.25)+(titles[i].length-1)*mobileType.step;bottoms.push(y);
  }
+ // Locked, the room of the confidential table follows as white space (sealedRows, drawn heights, one line each).
+ if(!privateArea&&sealedRows){y+=91.25*1.5+8+517.21-481.57;for(let j=0;j<sealedRows;j++)y+=drawn[j+1]?drawn[j+1]-drawn[j]:91.25}
  const svg=svgNode('svg',{viewBox:`0 0 ${width} ${y}`,'aria-label':'Projects and year'});
  if(headY){
   svg.append(svgNode('text',{'class':'list-head',x:39.16,y:headY},'confidential'),svgNode('text',{'class':'list-head',x:409.73,y:headY-.7,'letter-spacing':'.02em'},'year'),
