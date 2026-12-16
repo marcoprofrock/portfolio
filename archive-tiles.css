@@ -1,0 +1,45 @@
+/* 16.12.2026 (Marco): archive tiles, see archive-tiles.js. */
+.tiles-bar{position:absolute;left:26.38px;right:26.38px;top:124px;display:flex;align-items:center;gap:40px;font-size:19px;line-height:23px;z-index:2}
+.tiles-group{display:flex;gap:10px}
+.tiles-pill,.tiles-search{-webkit-appearance:none;appearance:none;margin:0;font:inherit;font-size:19px;line-height:23px;color:#000;background:transparent;border:1px solid #000;border-radius:999px;padding:6px 10px}
+.tiles-pill:hover,.tiles-pill:focus-visible{opacity:.2;outline:none}
+.tiles-pill.on{background:#000;color:#fff}
+.tiles-pill.on:hover{opacity:1}
+.tiles-search{width:260px;outline:none}
+.tiles-search::placeholder{color:#000;opacity:.35}
+.tiles-search::-webkit-search-decoration,.tiles-search::-webkit-search-cancel-button{-webkit-appearance:none}
+.tiles-count{opacity:.35}
+.archive-tiles{position:relative;padding:194.5px 26.38px 46.44px;display:grid;grid-template-columns:repeat(3,595.77px);column-gap:39.97px}
+.archive-tiles .tile{position:relative;display:block;margin-bottom:26px}
+.archive-tiles .tile:hover,.archive-tiles .tile:focus-visible{opacity:1}
+.tile-frame{position:relative;display:block;width:595.77px;height:398.81px;overflow:hidden;background:#000}
+.tile-frame img,.tile-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile-frame video,.tile-frame .tile-slide{visibility:hidden}
+.tile-frame video.ready,.tile-frame .tile-slide.on{visibility:visible}
+.tile-name{position:relative;display:block;margin-top:15px;font-size:19px;line-height:19px}
+.tile-status{position:absolute;left:50%;top:0;transform:translateX(-50%);white-space:nowrap}
+.tile-awards{position:absolute;right:0;top:0;white-space:nowrap}
+.tile:hover .tile-name,.tile:focus-visible .tile-name{opacity:.2}
+.tiles-none{grid-column:1/-1;margin:0;font-size:19px}
+.tiles-password{width:190px}
+/* list | tiles switch (Marco, 16.12.2026): the outline of a pill, the chosen word a black pill over it, flush with its edge. */
+.tiles-switch{-webkit-appearance:none;appearance:none;display:flex;margin:0;padding:0;font:inherit;font-size:19px;line-height:23px;color:#000;background:transparent;border:1px solid #000;border-radius:999px}
+.tiles-switch>span{padding:6px 10px;border-radius:999px}
+.tiles-switch>span.on{background:#000;color:#fff;margin:-1px}
+.tiles-switch>span:not(.on):hover{opacity:.2}
+.tiles-switch:focus-visible{outline:none}
+/* search and the number of projects on the right, the number flush with the right edge (Marco, 16.12.2026) */
+.tiles-search:not(.tiles-password){margin-left:auto}
+/* the switch with icons (16.12.2026): each half as tall as a pill, the icon centred in it */
+.tiles-switch>span{display:flex;align-items:center;box-sizing:border-box;height:35px}
+.tiles-switch svg{display:block;fill:none;stroke:currentColor;stroke-width:1;overflow:visible}
+.tiles-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiles-switch svg .fill{fill:currentColor;stroke:none}
+/* The black pill sits exactly in the outline (Marco, 16.12.2026): the switch is 74 × 37, each half a circle 37 across —
+   the outline's own height — laid on the outline's end, so its curve runs on the outline's curve. */
+/* narrower (Marco, 16.12.2026: icons closer, then “nicht ganz so nah”): 69 wide, the circles overlap by 5; icon centres 32 apart (74: 37, 64: 27) */
+.tiles-switch{position:relative;box-sizing:border-box;width:69px;height:37px}
+.tiles-switch>span{position:absolute;top:-1px;width:37px;height:37px;padding:0;margin:0;border-radius:50%;justify-content:center}
+.tiles-switch>span:first-child{left:-1px}
+.tiles-switch>span:last-child{right:-1px}
+.tiles-switch>span.on{margin:0}

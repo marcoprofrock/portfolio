@@ -278,7 +278,7 @@ function footerDemo(demo){
 // as the page you are on (look.js sets the mark into the pill; the text under it only lends the pill its height).
 const strichpunktMark='<path fill-rule="evenodd" clip-rule="evenodd" d="M1013 0L702 311.2C787.44 317.2 863.92 354.24 920.96 411.28C983.44 473.68 1022 560.4 1022 655.6C1022 750.8 983.36 836.56 920.96 898.96C858.56 961.44 781.72 1000 633 1000H14V667H278.72C208.88 655 146.4 621.6 98.4004 573.6C37.6004 512.8 0 428.8 0 336C0 243.2 37.6004 159.2 98.4004 98.4004C159.2 37.6004 234.12 0 379 0H1013ZM323 333V667H657V333H323Z" /><path fill-rule="evenodd" clip-rule="evenodd" d="M2036 0V850H1524V1000H1070V0H2036ZM1553 306C1445.88 306 1359 392.88 1359 500C1359 607.12 1445.88 694 1553 694C1660.12 694 1747 607.12 1747 500C1747 392.88 1660.12 306 1553 306Z" />';
 function navigation(route){
- const items=route==='strichpunkt'?[...screens.home.header,{label:'SP',x:1100,y:38.8236,route:'strichpunkt'}]:[...screens.home.header,{label:'work',x:1100,y:38.8236}];
+ const items=route==='strichpunkt'?[...screens.home.header,{label:'SP',x:1100,y:38.8236,route:'strichpunkt'}]:[...screens.home.header];
  document.querySelector('header').innerHTML=`<nav><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 61">${items.map(n=>{const to=n.route||routeFor[n.label];return n.route?`<a href="#${to}" aria-label="strichpunkt" ${to===route?'aria-current="page"':''} data-logo><text x="${n.x}" y="${n.y}" opacity="0" aria-hidden="true">${n.label}</text><g class="look-logo" fill="#fff">${strichpunktMark}</g></a>`:`<a href="#${to}" ${to===route?'aria-current="page"':''}><text x="${n.x}" y="${n.y}">${n.label}</text></a>`}).join('')}<line x1="26.38" y1="60.38" x2="1893.62" y2="60.38" stroke="black" stroke-width=".5"/></svg></nav>`;
  footerLink(!['archive','diary'].includes(route));
  if(footerRows[route])footerRow(footerRows[route],footerLeft[route]);
@@ -288,7 +288,8 @@ function render(){
  cleanupView();cleanupView=()=>{};cleanupRoute();cleanupRoute=()=>{};closeMenu();
  // work is a desktop page only (Marco, 15.10.): on a phone its address opens the archive.
  adoptHash();
- if(useMobile()&&routeFromHash()==='work')history.replaceState(null,'',pathFor('archive'));
+ // archive tiles (16.12.2026): work is gone, its address opens the archive on tiles + favorites.
+ if(routeFromHash()==='work'){if(!useMobile())window.archiveTilesReset?.();history.replaceState(null,'',pathFor('archive'))}
  const route=routeFromHash(),isInfo=route in infoPages,isProject=!['home','work','strichpunkt','archive','diary','vita'].includes(route)&&!isInfo;
  main.classList.toggle('project-page',isProject);
  main.classList.toggle('sp-page',route==='strichpunkt');
@@ -313,23 +314,28 @@ function render(){
  // The type snake in the empty right half of the desktop home (Marco, 07.10.): snake.js.
  if(route==='home'&&!mobile)cleanupRoute=window.homeSnake?.(main.querySelector('svg'))||(()=>{});
  // A pill to work under the intro (Marco, 07.12.2026); desktop only, a phone has no work page.
- if(route==='home'&&!mobile){const pill=document.createElement('a');pill.className='home-work';pill.href='#work';pill.textContent='work';main.append(pill)}
+ // archive tiles (16.12.2026): no pill under the intro any more; “archive” in the text links instead (Marco, 16.12.2026).
  // “bookable” in the intro sits in a black outline pill that leads to contact (Marco, 07.12.2026), desktop and phone.
  // Measured once the face has loaded: the pill is the word's own line box, 10 wider on each side like the pills.
+ // archive tiles (16.12.2026): “archive” in “the paid stuff is in the archive too.” gets the same pill and leads to the archive
+ // (Marco, 16.12.2026), in place of the black pill under the intro.
  if(route==='home')document.fonts.ready.then(()=>{
-  const svg=main.querySelector('svg'),line=svg&&[...svg.querySelectorAll('tspan')].find(n=>n.textContent.includes('bookable'));
-  if(!line||svg.querySelector('.bookable-pill'))return;
-  // The word moves half a font size right (10 at the desktop's 20 px) and the rest of the line as much again, so the
-  // pill keeps one space to its neighbours; on the phone the larger type gets a proportionally larger pad.
-  const text=line.closest('text'),all=line.textContent,at=all.indexOf('bookable'),pad=(+line.closest('text').getAttribute('font-size')||20)/2,word=svgNode('tspan',{dx:pad},'bookable');
-  line.replaceChildren(all.slice(0,at),word,svgNode('tspan',{dx:pad},all.slice(at+8)));
-  const first=word.getExtentOfChar(0),last=word.getExtentOfChar(7);
-  const link=svgNode('a',{href:'#contact',class:'bookable-pill','aria-label':'bookable: contact'});
-  if(text.getAttribute('transform'))link.setAttribute('transform',text.getAttribute('transform'));
-  link.append(svgNode('rect',{x:first.x-pad,y:first.y,width:last.x+last.width-first.x+2*pad,height:first.height,rx:first.height/2,fill:'transparent',stroke:'#000','stroke-width':1}));
-  text.after(link);
+  const svg=main.querySelector('svg');if(!svg)return;
+  for(const [name,href] of [['bookable','#contact'],['archive','#archive']]){
+   const line=[...svg.querySelectorAll('tspan')].find(n=>!n.querySelector('tspan')&&n.textContent.includes(name));
+   if(!line||svg.querySelector(`.bookable-pill[href="${href}"]`))continue;
+   // The word moves half a font size right (10 at the desktop's 20 px) and the rest of the line as much again, so the
+   // pill keeps one space to its neighbours; on the phone the larger type gets a proportionally larger pad.
+   const text=line.closest('text'),all=line.textContent,at=all.indexOf(name),pad=(+text.getAttribute('font-size')||20)/2,word=svgNode('tspan',{dx:pad},name);
+   line.replaceChildren(all.slice(0,at),word,svgNode('tspan',{dx:pad},all.slice(at+name.length)));
+   const first=word.getExtentOfChar(0),last=word.getExtentOfChar(name.length-1);
+   const link=svgNode('a',{href,class:'bookable-pill','aria-label':`${name}: ${href.slice(1)}`});
+   if(text.getAttribute('transform'))link.setAttribute('transform',text.getAttribute('transform'));
+   link.append(svgNode('rect',{x:first.x-pad,y:first.y,width:last.x+last.width-first.x+2*pad,height:first.height,rx:first.height/2,fill:'transparent',stroke:'#000','stroke-width':1}));
+   text.after(link);
+  }
  });
- if(route==='archive')mobile?setupMobileArchive():setupArchive();
+ if(route==='archive')mobile?setupMobileArchive():(window.archiveTilesView?.()==='tiles'||setupArchive(),window.archiveTiles?.(main));
  // Four focus projects with their reels (Marco, 14.10.): selected.js.
  if(route==='work'&&!mobile)window.selectedWorks?.(main);
  // The application page for Strichpunkt (Marco, 16.11.2026): strichpunkt.js.
@@ -749,7 +755,8 @@ function setupArchive(){
  // Only real projects get a row. The drawn rows below the last one are placeholders and go, ruled lines
  // included — the page stays open underneath until further projects arrive.
  // Projects behind the password get a table of their own further down, headed “confidential” (Marco, 27.10.2026).
- const sealed=projects.filter(project=>privateArea?.routes.includes(project.url.slice(1))),shown=projects.filter(project=>!sealed.includes(project));
+ // archive tiles (16.12.2026): with the toolbar the filter decides (confidential is one of them) and there is no table of its own.
+ const sealed=window.archiveFilter?[]:projects.filter(project=>privateArea?.routes.includes(project.url.slice(1))),shown=window.archiveFilter?window.archiveFilter(projects):projects.filter(project=>!sealed.includes(project));
  // More rows than the drawing has (18 since radkultur, 04.12.2026): the drawn pitch and baseline carry on below.
  while(boundaries.length<projects.length+4){const n=boundaries.length;boundaries.push(boundaries[n-1]+boundaries[n-2]-boundaries[n-3])}
  while(baselines.length<boundaries.length-1){const i=baselines.length;baselines.push(boundaries[i]+baselines[i-1]-boundaries[i-1])}
@@ -818,7 +825,8 @@ function setupArchive(){
   function show(){
    const scale=window.innerWidth/1920;
    const badgeSpace=project.awards?.length?awardOffset+awardHeight:0;
-   const top=Math.max(window.scrollY/scale+80,Math.min(y-155,(window.scrollY+window.innerHeight)/scale-58.08-398.81-badgeSpace));
+   // archive tiles (16.12.2026): never above 194.5, so the toolbar (search, count) stays clear of it (Marco, 16.12.2026).
+   const top=Math.max(window.scrollY/scale+80,window.archiveFilter?194.5:0,Math.min(y-155,(window.scrollY+window.innerHeight)/scale-58.08-398.81-badgeSpace));
    backdrop.setAttribute('y',top);picture.setAttribute('y',top);
    if(project.preview){picture.setAttribute('href',project.preview);picture.style.display=''}else{picture.removeAttribute('href');picture.style.display='none'}
    badges.replaceChildren(awardRow(project.awards,1297.85,top+398.81+awardOffset));
@@ -830,7 +838,7 @@ function setupArchive(){
   if(project.url){row.setAttribute('role','link');const open=()=>go(project.url);row.addEventListener('click',open);row.addEventListener('keydown',e=>{if(e.key==='Enter')open()})}
   table.append(row);
  });
- if(!privateArea)privateMore(26.38,middle);
+ if(!privateArea&&!window.archiveFilter)privateMore(26.38,middle);
  // The page grows with the list: the drawing is 1080 high, and below it neither the confidential table nor “more”
  // could be scrolled to (Marco, 04.12.2026). Under the lowest row (or “more”) the 46.44 of the diary, then the foot.
  const lowest=Math.max(...placed.map(row=>row[3]),privateArea?0:rule+boundaries[sealedRows]-boundaries[0]);
@@ -1551,12 +1559,12 @@ document.addEventListener('keydown',e=>{
  }
 });
 Promise.all([
- ...['screens','projects','awards','diary','vita'].map(name=>fetch(`assets/${name}.json?v=vita-exp2-20261214`).then(r=>{if(!r.ok)throw Error(`${name} could not be loaded`);return r.json()})),
+ ...['screens','projects','awards','diary','vita'].map(name=>fetch(`assets/${name}.json?v=tiles-20261216`).then(r=>{if(!r.ok)throw Error(`${name} could not be loaded`);return r.json()})),
  document.fonts.load('400 20px Serie57Archive').catch(()=>{}),
  fetch('assets/rotis-metrics.json?v=launch19-20261003').then(r=>{if(!r.ok)throw Error('rotis-metrics could not be loaded');return r.json()}).then(metrics=>{rotis=metrics}),
  // The sizes of the project pictures (scripts/prepare_image_sizes.py) shape the mobile project pages; without
  // them those pages still work, each picture then counts with its whole frame.
- fetch('assets/image-sizes.json?v=vita-exp2-20261214').then(r=>r.ok?r.json():{}).catch(()=>({})).then(sizes=>{imageSizes=sizes}),
+ fetch('assets/image-sizes.json?v=tiles-20261216').then(r=>r.ok?r.json():{}).catch(()=>({})).then(sizes=>{imageSizes=sizes}),
 ]).then(([data,projectList,awardList,diary,vitaData])=>{
  screens=data;awards=awardList;vita=vitaData;
  projects=projectList.sort(newestFirst(projectKey));
@@ -1836,7 +1844,7 @@ async function setupOpera(route){
  const controller=new AbortController();let frame=0;
  cleanupRoute=()=>{controller.abort();cancelAnimationFrame(frame)};
  try{
-  const response=await fetch(`assets/project-layouts/${route}.svg?v=rk-bildwelt3-20261206`,{signal:controller.signal});
+  const response=await fetch(`assets/project-layouts/${route}.svg?v=tiles-20261216`,{signal:controller.signal});
   if(!response.ok)throw Error('Projektseite konnte nicht geladen werden.');
   const body=await response.text();if(controller.signal.aborted)return;
   if(typeof body==='string')main.innerHTML=body;else main.replaceChildren(buildProjectPage(body[route]));

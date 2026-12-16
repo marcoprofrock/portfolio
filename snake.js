@@ -4,9 +4,10 @@
 // 1920 × 1080 home drawing.
 (()=>{
 const W=1920,H=1080;
-const S={text:'marco pröfrock',upper:false,font:'Serie57ArchiveMedium',size:209,tracking:0,bold:0.25,baseline:0.05,
+// 16.12.2026: a little smaller (Marco) — size 188 instead of 209 (−10 %); band, letters and cord scale with it.
+const S={text:'marco pröfrock',upper:false,font:'Serie57ArchiveMedium',size:188,tracking:0,bold:0.25,baseline:0.05,
  band:0.96,pad:0,contour:0,mode:'random',seed:232,curl:0,wave:4.2,x:868,y:110,w:1095,h:596,showRegion:false,avoid:true,drawn:null,
- hit:5,strength:1.1,ret:0,damp:0.953,walls:'page',bounce:0.21,solid:true,bend:1.69,iter:11,gravity:0,pin:'none'};
+ hit:5,strength:0.7,ret:0,damp:0.97,friction:0.025,stick:0.15,keepGap:26.38,vmax:0.08,projRounds:12,walls:'page',bounce:0.21,solid:true,bend:1.69,iter:11,gravity:0,pin:'none'};
 // The walls are the edges of the window, in drawing units: the drawing is 16:9, the window often is not.
 let cv,ctx,svg,mouse=null,mprev=null,run=0,view=[0,0,W,H],origin=[0,0];
 // ---------- layout of the type ----------
@@ -55,21 +56,22 @@ function build(){
 }
 
 // ---------- physics ----------
-let calm=0;
+let calm=0,hitAt=-1;
 function step(){
- const n=P.length,rad=band/2+S.hit;let mv=null,hit=false;
+ const n=P.length,rad=band/2+S.hit;let mv=null,hit=false,hitD=0,hitI=-1;
  if(mouse&&mprev){mv=[mouse[0]-mprev[0],mouse[1]-mprev[1]];const l=Math.hypot(...mv),max=120;if(l>max){mv[0]*=max/l;mv[1]*=max/l}}
  // asleep once it has come to rest: nothing moves until the mouse hits it again
  if(calm>30&&!(mv&&(mv[0]||mv[1]))){mprev=mouse&&mouse.slice();return}
- const old=P.map(p=>p.slice());
+ const old=P.map(p=>p.slice());let energy=0;
  for(let i=0;i<n;i++){
   const p=P[i],q=Q[i],vx=(p[0]-q[0])*S.damp,vy=(p[1]-q[1])*S.damp;
   p[0]+=vx+(rest[i][0]-p[0])*S.ret;p[1]+=vy+(rest[i][1]-p[1])*S.ret+S.gravity*0.3;
-  if(mv&&(mv[0]||mv[1])){const d=distSeg(p,mprev,mouse);if(d<rad){const f=S.strength*(1-d/rad)**0.7;p[0]+=mv[0]*f;p[1]+=mv[1]*f;hit=true}}
+  if(mv&&(mv[0]||mv[1])){const d=distSeg(p,mprev,mouse);if(d<rad){const f=S.strength*(1-d/rad)**0.7;p[0]+=mv[0]*f;p[1]+=mv[1]*f;if(!hit||d<hitD){hitD=d;hitI=i}hit=true}}
+  energy+=(p[0]-old[i][0])**2+(p[1]-old[i][1])**2;
  }
  const pred=P.map(p=>p.slice()),pin=i=>(S.pin!=='none'&&i===0)||(S.pin==='both'&&i===n-1);
  const box=S.walls==='none'?null:(m=>S.walls==='region'?[S.x+m,S.y+m,S.x+S.w-m,S.y+S.h-m]:[view[0]+m,view[1]+m,view[2]-m,view[3]-m])(band/2);
- const walls=()=>{if(box)for(const p of P){p[0]=Math.max(box[0],Math.min(box[2],p[0]));p[1]=Math.max(box[1],Math.min(box[3],p[1]))}};
+ const walls=()=>{if(box)for(const p of P){p[0]=Math.max(box[0],Math.min(box[2],p[0]));p[1]=Math.max(box[1],Math.min(box[3],p[1]))}if(keep)for(const p of P)keepOut(p)};
  for(let it=0;it<S.iter;it++){
   for(let i=1;i<n;i++){const a=P[i-1],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1e-6,k=(d-seg)/d;
    const wa=pin(i-1)?0:pin(i)?1:.5,wb=1-wa;a[0]+=dx*k*wa;a[1]+=dy*k*wa;b[0]-=dx*k*wb;b[1]-=dy*k*wb}
@@ -78,22 +80,38 @@ function step(){
   walls();
   for(let i=0;i<n;i++)if(pin(i)){P[i][0]=rest[i][0];P[i][1]=rest[i][1]}
  }
- // the cord never stretches: lay every link at exactly its length, outwards from the middle (or from a pinned start)
- const o=S.pin==='none'?n>>1:0,link=(i,j)=>{const a=P[j],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1e-6;b[0]=a[0]+dx/d*seg;b[1]=a[1]+dy/d*seg};
+ // the cord never stretches: what project() leaves over is laid link by link, outwards from the point the mouse
+ // touched last (the middle until it is touched, or a pinned start), so the rest follows it like a pulled rope
+ if(hitI>=0)hitAt=hitI;const lead=hitAt>=0?hitAt:n>>1;
+ const o=S.pin==='none'?lead:0,link=(i,j)=>{const a=P[j],b=P[i],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1e-6;b[0]=a[0]+dx/d*seg;b[1]=a[1]+dy/d*seg};
  const exact=()=>{for(let i=o+1;i<n;i++)link(i,i-1);for(let i=o-1;i>=0;i--)link(i,i+1)};
- // speed for the next step comes from the rules' result before the exact-length pass: that pass only tidies the
- // lengths and must not push the snake along, or it keeps swimming across the page and never calms down
- const mid=P.map(p=>p.slice());
- exact();if(S.solid){collide(n,pin);exact()}
+ // 16.12.2026 (Marco: "realistischer … wie wegschubsen, folgt dem Impuls und wird langsamer"):
+ // - lengths: project() puts every link back to exactly 4 px with the smallest move of all points together; the rest
+ //   (where the cord is squeezed hard) is then laid from the point the mouse touched last, not from the middle. Laying
+ //   from the middle every frame had swung the ends like a whip, 40–70 px a frame — that was the endless twitching.
+ // - speed comes from where the points really end up; the energy cap below keeps it from growing.
+ // - softer push: strength 0.7 (was 1.1), top speed 0.08 band a frame (was 0.3), damping 0.97 (was 0.953), sliding
+ //   friction 0.025, and a point slower than 0.15 a frame (≈ 9 px/s) sticks. A push glides out in about 1.6 s.
+ // The snake as it was: tmp/before-archive-tiles-20261216/snake.js.
+ project(n,pin);if(S.solid){collide(n,pin);project(n,pin)}exact();
  walls();
- let top=0;const vmax=band*0.3;
- for(let i=0;i<n;i++){const p=P[i];let vx=mid[i][0]-old[i][0],vy=mid[i][1]-old[i][1];
+ let top=0;const vmax=band*S.vmax,vel=[];
+ for(let i=0;i<n;i++){const p=P[i];let vx=p[0]-old[i][0],vy=p[1]-old[i][1];
   // at an edge: a hard hit bounces back, a slow one just stops there, and friction slows the sliding along it
   if(box){const lim=1.5+S.gravity;
    if(p[0]<=box[0]+.01||p[0]>=box[2]-.01){vx=Math.abs(vx)>lim?-vx*S.bounce:0;vy*=0.8}
    if(p[1]<=box[1]+.01||p[1]>=box[3]-.01){vy=Math.abs(vy)>lim?-vy*S.bounce:0;vx*=0.8}}
-  const v=Math.hypot(vx,vy);if(v>vmax){vx*=vmax/v;vy*=vmax/v}top=Math.max(top,Math.min(v,vmax));Q[i][0]=p[0]-vx;Q[i][1]=p[1]-vy}
+  const v=Math.hypot(vx,vy);if(v>vmax){vx*=vmax/v;vy*=vmax/v}vel.push([vx,vy])}
+ // Realistic push (Marco, 16.12.2026): the rules (length, bend, solid, walls) may hand the momentum along the cord,
+ // but never add to it — the snake only gains speed from the mouse. Their corrections had come back as speed and
+ // set it twitching again seconds after a push. Then sliding friction takes a fixed amount off every point's speed,
+ // like something shoved across a table: it follows the push, slows down and comes to a real stop.
+ {let after=0;for(const [vx,vy] of vel)after+=vx*vx+vy*vy;if(after>energy&&after>0){const k=Math.sqrt(energy/after);for(const v of vel){v[0]*=k;v[1]*=k}}}
+ for(let i=0;i<n;i++){const p=P[i];let [vx,vy]=vel[i];const v=Math.hypot(vx,vy),slow=v>S.friction&&v>=S.stick?(v-S.friction)/v:0;vx*=slow;vy*=slow;
+  top=Math.max(top,v*slow);Q[i][0]=p[0]-vx;Q[i][1]=p[1]-vy}
  calm=hit||top>0.08?0:calm+1;
+ // falling asleep: every link laid once at exactly its length (at rest the rules leave it a hair off, < 0.2 px)
+ if(calm===30){exact();walls();for(let i=0;i<n;i++){Q[i][0]=P[i][0];Q[i][1]=P[i][1]}}
  mprev=mouse&&mouse.slice();
 }
 // The cord is solid: two stretches that are far apart along the cord keep at least one band width between their
@@ -113,6 +131,51 @@ function collide(n,pin){
   for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const c=grid.get((gx+ox)+','+(gy+oy));if(!c)continue;
    for(const j of c){if(j<i+gap)continue;const b=P[j],dx=b[0]-a[0],dy=b[1]-a[1],d2=dx*dx+dy*dy;if(d2>=min2)continue;
     const d=Math.sqrt(d2)||1e-6,k=(band-d)/d,wa=pin(i)?0:pin(j)?1:.5,wb=1-wa;a[0]-=dx*k*wa;a[1]-=dy*k*wa;b[0]+=dx*k*wb;b[1]+=dy*k*wb}}}
+}
+// The intro text and the portrait lie in an invisible box the snake cannot enter (Marco, 16.12.2026: "eine unsichtbare
+// box um text und bild … so dass das nie verdeckt wird"). Measured from the page itself on every frame: the portrait
+// and every text no higher than 120 above it ("hi :)" at the top stays out). The band keeps half its width plus the
+// page margin (26.38) from it; a point that gets in leaves by the nearest side, round at the corners like the band.
+let keep=null;
+function measureKeep(){
+ const img=svg?.querySelector('image');if(!img){keep=null;return}
+ const r0=svg.getBoundingClientRect(),k=r0.width/W,rect=n=>{const r=n.getBoundingClientRect();return[(r.left-r0.left)/k,(r.top-r0.top)/k,(r.right-r0.left)/k,(r.bottom-r0.top)/k]};
+ const im=rect(img),parts=[im,...[...svg.querySelectorAll('text')].map(rect).filter(r=>r[2]>r[0]&&r[1]>=im[1]-120)];
+ keep=[Math.min(...parts.map(r=>r[0])),Math.min(...parts.map(r=>r[1])),Math.max(...parts.map(r=>r[2])),Math.max(...parts.map(r=>r[3]))];
+}
+function keepOut(p){
+ const R=band/2+S.keepGap,[x0,y0,x1,y1]=keep,cx=Math.max(x0,Math.min(x1,p[0])),cy=Math.max(y0,Math.min(y1,p[1]));
+ const dx=p[0]-cx,dy=p[1]-cy,d=Math.hypot(dx,dy);if(d>=R)return;
+ if(d>0){p[0]=cx+dx/d*R;p[1]=cy+dy/d*R;return}
+ const l=p[0]-x0,r=x1-p[0],t=p[1]-y0,b=y1-p[1],m=Math.min(l,r,t,b);
+ if(m===l)p[0]=x0-R;else if(m===r)p[0]=x1+R;else if(m===t)p[1]=y0-R;else p[1]=y1+R;
+}
+// Every link back to exactly its length with the smallest possible move of all points together (a few Newton rounds,
+// each one tridiagonal system along the cord). Laying the links one after another from a single point instead swung
+// the far ends like a whip: a hair of error near the start became 40–70 px at an end 1300 px away.
+function project(n,pin){
+ const m=n-1,u=new Float64Array(m*2),C=new Float64Array(m),a=new Float64Array(m),b=new Float64Array(m),c=new Float64Array(m),lam=new Float64Array(m),w=i=>pin(i)?0:1;
+ for(let round=0;round<(S.projRounds||4);round++){
+  let worst=0;
+  for(let j=0;j<m;j++){const dx=P[j+1][0]-P[j][0],dy=P[j+1][1]-P[j][1],d=Math.hypot(dx,dy)||1e-6;u[2*j]=dx/d;u[2*j+1]=dy/d;C[j]=d-seg;worst=Math.max(worst,Math.abs(C[j]))}
+  if(worst<1e-3)break;
+  for(let j=0;j<m;j++){b[j]=w(j)+w(j+1)||1e-9;
+   a[j]=j>0?-w(j)*(u[2*j-2]*u[2*j]+u[2*j-1]*u[2*j+1]):0;
+   c[j]=j<m-1?-w(j+1)*(u[2*j]*u[2*j+2]+u[2*j+1]*u[2*j+3]):0}
+  // Thomas algorithm
+  for(let j=1;j<m;j++){const f=a[j]/b[j-1];b[j]-=f*c[j-1];C[j]-=f*C[j-1]}
+  lam[m-1]=C[m-1]/b[m-1];for(let j=m-2;j>=0;j--)lam[j]=(C[j]-c[j]*lam[j+1])/b[j];
+  const G=new Float64Array(n*2),base=P.map(p=>p.slice());
+  for(let i=0;i<n;i++){const wi=w(i);if(!wi)continue;let gx=0,gy=0;
+   if(i>0){gx+=lam[i-1]*u[2*i-2];gy+=lam[i-1]*u[2*i-1]}
+   if(i<m){gx-=lam[i]*u[2*i];gy-=lam[i]*u[2*i+1]}
+   G[2*i]=wi*gx;G[2*i+1]=wi*gy}
+  // a full step can overshoot where the cord is squeezed hard: halve it until the worst link gets better
+  for(let t=1,tries=0;;t/=2,tries++){
+   for(let i=0;i<n;i++){P[i][0]=base[i][0]-G[2*i]*t;P[i][1]=base[i][1]-G[2*i+1]*t}
+   let e=0;for(let j=0;j<m;j++)e=Math.max(e,Math.abs(Math.hypot(P[j+1][0]-P[j][0],P[j+1][1]-P[j][1])-seg));
+   if(e<worst||tries>5)break}
+ }
 }
 function distSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)}
 
@@ -173,7 +236,7 @@ window.homeSnake=target=>{
  // On the body, not in main: main carries the page zoom, which shrank the canvas below the window.
  document.body.append(cv);const id=++run;let last=performance.now(),acc=0;
  document.fonts.load(`400 ${S.size}px ${S.font}`).finally(()=>{if(id!==run)return;build();
-  const loop=now=>{if(id!==run)return;acc=Math.min(acc+(now-last),100);last=now;while(acc>=1000/60){step();acc-=1000/60}
+  const loop=now=>{if(id!==run)return;acc=Math.min(acc+(now-last),100);last=now;measureKeep();while(acc>=1000/60){step();acc-=1000/60}
    const r=svg.getBoundingClientRect(),d=devicePixelRatio||1,vw=innerWidth,vh=innerHeight,s=r.width/W,w=Math.round(vw*d),h=Math.round(vh*d);
    view=[-r.left/s,-r.top/s,(vw-r.left)/s,(vh-r.top)/s];origin=[r.left*d,r.top*d];
    Object.assign(cv.style,{left:'0px',top:'0px',width:vw+'px',height:vh+'px'});

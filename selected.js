@@ -37,6 +37,9 @@
  // Honours as a number in text, flush right on the name line (Marco, 07.12.2026: “zahl als text”, word “honours”). 500l/s = the five
  // marks of its page (tdc annual, adc young ones, adc talent, comm, gdg exhibition); vote2cop = 2× honorable mention.
  const awardCount={"#500ls":5,"#vote2cop":2};
+
+ // archive tiles (16.12.2026): the archive's favourites read the six from here.
+ window.selectedWorkList=works;window.selectedWorkCells=cell;window.selectedAwardCount=awardCount;
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frame=(title,url,file,still,height,video,slides)=>{
   const a=document.createElement('a');a.href=url;a.className='selected-work';
