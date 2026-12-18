@@ -17,19 +17,35 @@ function startAnalytics(){
  const script=document.createElement('script');script.async=true;script.src=`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`;
  document.head.append(script);
 }
+// Umami (Marco, 18.12.2026): sets no cookies, so it counts every visit, with or without consent, and Marco can hold
+// the numbers against GA4. Only on marco.ad, like GA4. The page sends its own page views (data-auto-track off), so a
+// project behind the password is never named, and events go out the same way as GA4's. Until the script is in, calls
+// wait in a queue; blocked (ad blocker), they are dropped.
+const umamiId='a45e40a1-4156-4a9b-819d-a30fe4dfd1c8';
+let umamiQueue=analyticsHost?[]:null;
+if(analyticsHost){
+ const script=document.createElement('script');script.defer=true;script.src='https://cloud.umami.is/script.js';
+ Object.assign(script.dataset,{websiteId:umamiId,autoTrack:'false',domains:'marco.ad,www.marco.ad'});
+ script.onload=()=>{const queue=umamiQueue;umamiQueue=null;for(const send of queue||[])send()};
+ script.onerror=()=>{umamiQueue=null};
+ document.head.append(script);
+}
+const umamiSend=send=>{if(umamiQueue)umamiQueue.push(send);else if(window.umami)try{send()}catch{}};
 // GA4 drops the hash from every page report, so each route is sent as a path of its own (/archive, /archive/500ls,
 // /diary …) — otherwise all of them land on „/“. render() also runs on a resize across 768 and after the consent
 // choice; the same route is counted only once in a row (Marco, 07.10.).
-let trackedPath=null;
-const track=(name,params)=>{if(analyticsOn)gtag('event',name,params)};
+let trackedPath=null,umamiPath=null;
+const gaEvent=(name,params)=>{if(analyticsOn)gtag('event',name,params)};
+const track=(name,params)=>{gaEvent(name,params);umamiSend(()=>umami.track(name,params))};
 const trackPage=(route,isProject)=>{
- startAnalytics();if(!analyticsOn)return;
- // A project behind the password is not counted: its address would name it at Google.
+ startAnalytics();
+ // A project behind the password is not counted: its address would name it at Google and Umami.
  if(privateArea?.routes.includes(route))return;
- const path=route==='home'?'/':isProject?`/archive/${route}`:`/${route}`;
- if(path===trackedPath)return;trackedPath=path;
- track('page_view',{page_location:location.origin+path,page_title:document.title});
- if(isProject)track('project_open',{project:route});
+ const path=route==='home'?'/':isProject?`/archive/${route}`:`/${route}`,title=document.title;
+ if(path!==umamiPath){umamiPath=path;umamiSend(()=>umami.track(props=>({...props,url:path,title})))}
+ if(!analyticsOn||path===trackedPath)return;trackedPath=path;
+ gaEvent('page_view',{page_location:location.origin+path,page_title:title});
+ if(isProject)gaEvent('project_open',{project:route});
 };
 // Contact and demo links: which way people get in touch, and who opens a prototype.
 document.addEventListener('click',event=>{
@@ -584,7 +600,7 @@ const infoPages={
   // cookies of its own, YouTube only with consent or on a click, fonts from this server.
   ['datenschutz',[
   ['verantwortlich','marco pröfrock, anschrift und kontakt wie oben.'],
-  ['überblick','diese website ist ein privates portfolio. google analytics und eingebettete youtube-filme laufen nur mit ihrer einwilligung; ohne sie legt die seite keine cookies an. personenbezogene daten werden sonst nur verarbeitet, soweit es für die auslieferung der seite oder die beantwortung ihrer anfrage nötig ist.']]],
+  ['überblick','diese website ist ein privates portfolio. google analytics und eingebettete youtube-filme laufen nur mit ihrer einwilligung; ohne sie legt die seite keine cookies an. die cookielose reichweitenmessung mit umami läuft ohne einwilligung (siehe unten). personenbezogene daten werden sonst nur verarbeitet, soweit es für die auslieferung der seite oder die beantwortung ihrer anfrage nötig ist.']]],
   ['hosting',[
   ['anbieter','github pages, github inc., 88 colin p. kelly jr. street, san francisco, ca 94107, usa.'],
   ['daten','beim aufruf verarbeitet der hoster technisch notwendige verbindungsdaten (ip-adresse, datum und uhrzeit, aufgerufene adresse, browser und betriebssystem) in server-logdateien, um die seite auszuliefern und ihre sicherheit zu gewährleisten.'],
@@ -604,6 +620,13 @@ const infoPages={
   ['daten','google analytics legt cookies an und erfasst, wie die seite genutzt wird: aufgerufene seiten, verweildauer, gerät, browser und ein ungefährer standort. auf der unterseite marco.ad/strichpunkt außerdem, welche projekte wie lange angesehen und welche angeklickt werden und ob die spezifikation oder die kontaktdaten geöffnet werden. eine übermittlung in die usa ist möglich; google ist unter dem eu-us data privacy framework zertifiziert (art. 45 dsgvo).'],
   ['rechtsgrundlage','ihre einwilligung, art. 6 abs. 1 lit. a dsgvo und § 25 abs. 1 tdddg. sie können sie jederzeit mit wirkung für die zukunft widerrufen.'],
   ['einstellungen','cookie-einstellungen ändern','#cookies']]],
+  // Umami (18.12.2026): cookieless reach measurement for every visitor, so without consent; the basis is legitimate
+  // interest. Provider and address from umami.is/privacy and umami.is/dpa.
+  ['umami',[
+  ['anbieter','umami software, inc., 28 geary st, suite 650 #243, san francisco, ca, usa.'],
+  ['einbindung','diese website zählt ihre aufrufe außerdem mit umami. umami setzt keine cookies und legt nichts auf ihrem gerät ab.'],
+  ['daten','erfasst werden aufgerufene seiten, verweildauer, referrer, gerät, browser, betriebssystem, ein ungefährer standort sowie klicks auf kontaktlinks, gestartete filme und auf marco.ad/strichpunkt, welche projekte wie lange angesehen und welche angeklickt werden. ihre ip-adresse wird nicht gespeichert; zur unterscheidung von besuchen bildet umami aus ip-adresse, browserkennung und einem regelmäßig wechselnden zufallswert eine kennung, die keinen rückschluss auf sie zulässt. eine übermittlung in die usa ist möglich; mit umami besteht ein auftragsverarbeitungsvertrag mit eu-standardvertragsklauseln.'],
+  ['rechtsgrundlage','mein berechtigtes interesse an einer datensparsamen reichweitenmessung meiner website, art. 6 abs. 1 lit. f dsgvo. sie können widersprechen, indem sie skripte von cloud.umami.is in ihrem browser blockieren.']]],
   ['lokaler speicher',[
   ['','ihre auswahl im cookie-hinweis wird im lokalen speicher ihres browsers abgelegt, damit der hinweis nicht bei jedem besuch erscheint. das ist technisch erforderlich (§ 25 abs. 2 nr. 2 tdddg); sie können den eintrag jederzeit in ihrem browser löschen.']]],
   ['kontakt',[
