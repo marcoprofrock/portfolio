@@ -79,11 +79,11 @@ main{padding:calc(var(--head) + 14px) 14px calc(var(--foot) + 20px) calc(var(--c
 #big{position:fixed;top:var(--head);bottom:0;left:var(--col);right:0;background:#fff;z-index:18;display:none;overflow:hidden}
 #big.on{display:block}
 /* Einzelansicht immer auf einen Bildschirm: Desktop 4 × 2, mobil 3 × 3 */
-#shots{height:calc(100dvh - var(--head));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding:12px 14px var(--foot)}
+#shots{height:calc(100dvh - var(--head));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px var(--foot)}
 .shot{margin:0;position:relative;min-height:0;display:flex}
 .shot .fr{flex:1;min-height:0;border-radius:4px;overflow:hidden;background:var(--soft) center/contain no-repeat;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
 .shot img{width:100%;height:100%;object-fit:contain;display:block}
-.shot.rap{grid-column:span 2}
+.shot.rap{grid-column:span 3}
 .shot.rep .fr{background-size:auto 33.333%;background-repeat:repeat;cursor:default}
 .shot figcaption{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:9px;background:rgba(255,255,255,.88);font-size:12px;color:#555;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 12px)}
 #lb{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:40;display:none;align-items:center;justify-content:center;cursor:zoom-out}
@@ -107,7 +107,7 @@ main{padding:calc(var(--head) + 14px) 14px calc(var(--foot) + 20px) calc(var(--c
   #grid{grid-template-columns:repeat(2,1fr);gap:14px 10px}
   .card .meta .d{display:none}
   #big{left:0}
-  #shots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:6px;padding:8px 10px var(--foot)}
+  #shots{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px var(--foot)}
   .shot.rap{grid-column:1/-1}
   .shot.rep .fr{background-size:auto 50%}
   .shot figcaption{left:4px;bottom:4px;padding:1px 6px;font-size:10px;max-width:calc(100% - 8px)}
@@ -149,7 +149,7 @@ const $ = s => document.querySelector(s);
 const b64 = { to: u => btoa(String.fromCharCode(...new Uint8Array(u))), from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
 const b64u = { to: u => { let s = ''; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
                from: s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)) };
-const MOCK_NAMES = { jacke_front: 'pufferjacke · vorne', jacke_dreiviertel: 'pufferjacke · dreiviertel', sherpa_front: 'sherpa · vorne', sherpa_dreiviertel: 'sherpa · dreiviertel', sherpa_detail: 'sherpa · detail' };
+const MOCK_NAMES = { jacke_front: 'pufferjacke · vorne', jacke_dreiviertel: 'pufferjacke · dreiviertel', sherpa_front: 'sherpa · vorne', sherpa_dreiviertel: 'sherpa · dreiviertel', sherpa_detail: 'sherpa · detail', beanie_front: 'beanie · vorne', beanie_dreiviertel: 'beanie · dreiviertel', beanie_detail: 'beanie · detail' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const date = t => new Date(t).toLocaleDateString('de-DE');
 
@@ -294,7 +294,7 @@ function lazy() {
 function openBig(nr) {
   cur = V[IDX[nr]]; const n = nr, [rw, rh] = M.rapport;
   const fig = m => `<figure class="shot"><div class="fr" data-z="m/${n}_${m}"><img data-k="m/${n}_${m}" alt=""></div><figcaption><span>${MOCK_NAMES[m] || m}</span></figcaption></figure>`;
-  const ORD = ['jacke_front', 'jacke_dreiviertel', 'REP', 'sherpa_front', 'sherpa_dreiviertel', 'sherpa_detail'];
+  const ORD = ['REP', 'jacke_front', 'jacke_dreiviertel', 'sherpa_front', 'sherpa_dreiviertel', 'sherpa_detail', 'beanie_front', 'beanie_dreiviertel', 'beanie_detail'];
   const ms = ORD.filter(m => m === 'REP' || cur.mock.includes(m)).concat(cur.mock.filter(m => !ORD.includes(m)));
   $('#shots').innerHTML = `<figure class="shot rap" id="rap"><div class="fr" data-z="r/${n}"></div><figcaption><span>rapport ${rw / 10} × ${rh / 10} cm</span></figcaption></figure>` +
     ms.map(m => m === 'REP' ? `<figure class="shot rep"><div class="fr"></div><figcaption><span>rapport wiederholt</span></figcaption></figure>` : fig(m)).join('');
