@@ -23,7 +23,7 @@ button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:trans
 #lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;z-index:50}
 #lock form{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(320px,86vw)}
 #lock .pill.blk{font-family:S57M;height:40px;padding:0 20px;border-radius:20px}
-#lock input{width:100%;height:40px;border:1.5px solid #111;border-radius:20px;padding:0 18px;text-align:center;outline:0}
+#lock input{font-size:16px;width:100%;height:40px;border:1.5px solid #111;border-radius:20px;padding:0 18px;text-align:center;outline:0}
 #lock .err{height:18px;color:#c33;font-size:13px}
 /* ---------- Kopf ---------- */
 header{position:fixed;top:0;left:0;right:0;height:var(--head);display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);z-index:20}
@@ -91,10 +91,12 @@ main{padding:calc(var(--head) + 14px) 14px calc(var(--foot) + 20px) calc(var(--c
 #lb img{max-width:96vw;max-height:94vh;object-fit:contain}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:#111;color:#fff;border-radius:18px;padding:9px 16px;z-index:60;transition:.25s;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
-#dlg{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:45;display:none;align-items:center;justify-content:center;padding:16px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:45;display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 64px) 12px 12px}
 #dlg.on{display:flex}
 #dlg .box{background:#fff;border-radius:14px;padding:18px;width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
-#dlg input,#dlg textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;outline:0}
+#dlg input,#dlg textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;outline:0;font-size:16px;-webkit-user-select:text;user-select:text}
+#dlg input{height:44px}
+#dlg .row .pill{height:42px}
 #dlg textarea{height:80px;font-size:12px;resize:none}
 #dlg .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 /* ---------- Mobil ---------- */
@@ -191,20 +193,27 @@ $('#lock form').onsubmit = async e => {
 })();
 
 // ---------- Auswahl teilen (alles steckt im Link) ----------
-async function pack(o) { return b64u.to(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); }
-async function unpack(t) { return JSON.parse(await new Response(new Blob([b64u.from(t)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()); }
+// synchron, damit Safari das Teilen-Menü direkt im Tipp öffnet ('j' = JSON; ältere Links ohne 'j' sind deflate)
+function pack(o) { return 'j' + b64u.to(new TextEncoder().encode(JSON.stringify(o))); }
+async function unpack(t) {
+  if (t[0] === 'j') return JSON.parse(new TextDecoder().decode(b64u.from(t.slice(1))));
+  return JSON.parse(await new Response(new Blob([b64u.from(t)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+}
 function askName(then) {
   dlg(`<b style="font-family:S57M;font-weight:400">wie heißt du?</b><div class="mut" style="font-size:13px">damit die anderen sehen, von wem die auswahl kommt.</div>
-    <input id="nm" value="${esc(st.name)}" placeholder="name"><div class="row"><button class="pill" data-x>abbrechen</button><button class="pill blk" id="nmOk">weiter</button></div>`);
+    <input id="nm" type="text" value="${esc(st.name)}" placeholder="name" autocomplete="name" autocapitalize="words" enterkeyhint="done"><div class="row"><button class="pill" data-x>abbrechen</button><button class="pill blk" id="nmOk">weiter</button></div>`);
   const go = () => { const n = $('#nm').value.trim(); if (!n) return $('#nm').focus(); st.name = n; save(); closeDlg(); then(); };
-  $('#nmOk').onclick = go; $('#nm').onkeydown = e => e.key === 'Enter' && go(); setTimeout(() => $('#nm').focus(), 30);
+  $('#nmOk').onclick = go; $('#nm').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; $('#nm').focus();
 }
-async function share() {
+function share() {
   if (!st.sel.length) return toast('erst varianten mit + auswählen');
   if (!st.name) return askName(share);
-  const url = location.origin + location.pathname + '#a=' + await pack({ n: st.name, s: st.sel, t: Date.now() });
+  const url = location.origin + location.pathname + '#a=' + pack({ n: st.name, s: st.sel, t: Date.now() });
   const txt = `luchsmaxxing · auswahl von ${st.name} (${st.sel.length})`;
-  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: txt, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ title: txt, url }).catch(e => { if (e.name !== 'AbortError') linkDlg(url); }); return; }
+  linkDlg(url);
+}
+function linkDlg(url) {
   dlg(`<b style="font-family:S57M;font-weight:400">auswahl teilen</b><div class="mut" style="font-size:13px">${st.sel.length} varianten. die empfänger brauchen nur noch das passwort.</div>
     <textarea readonly id="lnk">${esc(url)}</textarea><div class="row"><button class="pill" data-x>schließen</button><button class="pill blk" id="cp">link kopieren</button></div>`);
   $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(url); } catch (e) { $('#lnk').select(); document.execCommand('copy'); } toast('link kopiert'); closeDlg(); };
